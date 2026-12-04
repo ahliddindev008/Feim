@@ -3,7 +3,7 @@ from typing import Any
 import psycopg
 from psycopg.rows import dict_row
 
-from config import DATABASE_URL
+from .config import DATABASE_URL
 
 if not DATABASE_URL.startswith(("postgres://", "postgresql://")):
     raise RuntimeError("DATABASE_URL-и PostgreSQL бояд дар муҳит ё файли .env муайян шавад")

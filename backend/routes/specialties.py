@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, Request
 
-from faculty_data import DEPARTMENTS
-from services import find_department, render
+from ..faculty_data import DEPARTMENTS
+from ..services import find_department, render
 
 
 router = APIRouter()

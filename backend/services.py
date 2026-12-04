@@ -5,12 +5,12 @@ from pathlib import Path
 from fastapi import HTTPException, Request, UploadFile
 from fastapi.templating import Jinja2Templates
 
-from config import ALLOWED_IMAGE_TYPES, DAYS, UPLOAD_DIR, WEEK_LABELS
-from database import connect_db
-from faculty_data import DEPARTMENTS
+from .config import ALLOWED_IMAGE_TYPES, DAYS, FRONTEND_ROOT, UPLOAD_DIR, WEEK_LABELS
+from .database import connect_db
+from .faculty_data import DEPARTMENTS
 
 
-templates = Jinja2Templates(directory=Path(__file__).resolve().parent / "templates")
+templates = Jinja2Templates(directory=FRONTEND_ROOT / "templates")
 
 
 def render(request: Request, template: str, **context):

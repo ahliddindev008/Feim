@@ -4,7 +4,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
@@ -29,7 +29,8 @@ if ENVIRONMENT == "production":
         raise RuntimeError("Set strong ADMIN_USERNAME and ADMIN_PASSWORD in production")
     if not COOKIE_SECURE:
         raise RuntimeError("COOKIE_SECURE=true is required in production")
-UPLOAD_DIR = ROOT / "static" / "uploads"
+FRONTEND_ROOT = ROOT / "frontend"
+UPLOAD_DIR = FRONTEND_ROOT / "static" / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 WEEK_LABELS = {"odd": "Ҳафтаи тоқ", "even": "Ҳафтаи ҷуфт"}

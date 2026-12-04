@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Request
 
-from database import connect_db
-from services import get_post, render
+from ..database import connect_db
+from ..services import get_post, render
 
 
 router = APIRouter()

@@ -7,10 +7,10 @@ from typing import Annotated
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import RedirectResponse
 
-from config import DAYS, WEEK_LABELS
-from database import connect_db
-from faculty_data import DEPARTMENTS
-from services import (
+from ..config import DAYS, WEEK_LABELS
+from ..database import connect_db
+from ..faculty_data import DEPARTMENTS
+from ..services import (
     cleanup_image,
     find_department,
     get_post,

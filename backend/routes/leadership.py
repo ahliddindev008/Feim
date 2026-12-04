@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, Request
 
-from services import render
+from ..services import render
 
 
 LEADERSHIP = [

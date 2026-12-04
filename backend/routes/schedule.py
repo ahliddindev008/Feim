@@ -1,9 +1,9 @@
 from fastapi import APIRouter, HTTPException, Request
 
-from config import DAYS, WEEK_LABELS
-from database import connect_db
-from faculty_data import DEPARTMENTS
-from services import find_department, get_schedule_specialty, render
+from ..config import DAYS, WEEK_LABELS
+from ..database import connect_db
+from ..faculty_data import DEPARTMENTS
+from ..services import find_department, get_schedule_specialty, render
 
 
 router = APIRouter()
