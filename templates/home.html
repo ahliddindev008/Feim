@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Асосӣ · Факултети соҳибкорӣ{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero_tag">Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон</span></span>
+      <h1 data-i18n="hero_title">Дониш имрӯз.<br><em>Имконият фардо.</em></h1>
+      <p data-i18n="hero_text">Факултети соҳибкорӣ ва менеҷменти байналмилалӣ — макони дониш, ташаббус ва рушди пешвоёни оянда.</p>
+      <div class="hero-actions"><a class="button button-light" href="/specialties" data-i18n="explore_specialties">Ихтисосҳоро бинед <span>↗</span></a><a class="text-link light-link" href="/leadership" data-i18n="meet_team">Бо роҳбарият шинос шавед <span>→</span></a></div>
+      <div class="hero-stats"><div><strong>03</strong><span data-i18n="departments">Кафедра</span></div><div><strong>{{ faculty.specialties_count }}</strong><span data-i18n="study_programs">Ихтисос</span></div><div><strong>{{ faculty.students_count }}</strong><span>Донишҷӯ</span></div></div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="visual-card visual-main"><img src="{{ url_for('static', path='/img/донишгоҳ.jpg') }}" alt="Бинои Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон"><div class="visual-caption"><span>Донишгоҳи байналмилалӣ</span><b>↗</b></div></div>
+      <div class="floating-note"><img class="note-icon" src="{{ url_for('static', path='/img/факултет.jpg') }}" alt="Нишони факултет"><span><b>Факултет</b><small>Соҳибкорӣ ва менеҷмент</small></span></div>
+    </div>
+  </div>
+  <div class="hero-bottom-line"></div>
+</section>
+<section class="section container intro-section">
+  <div class="section-heading"><div><span class="section-kicker">МАЪЛУМОТИ ФАКУЛТЕТ</span><h2>Факултет дар рақамҳо</h2></div></div>
+  <div class="faculty-photo-banner">
+    <img src="{{ url_for('static', path='/img/донишгоҳ.jpg') }}" alt="Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон">
+  </div>
+  <p class="faculty-foundation">{{ faculty.foundation_decision }} дар заминаи Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон ташкил гардидааст.</p>
+  <div class="feature-grid">
+    <article class="feature-card"><span class="feature-icon icon-purple">▦</span><span class="feature-number">01</span><h3>{{ faculty.students_count }} донишҷӯ</h3><p>{{ faculty.girls_count }} духтар ва {{ faculty.boys_count }} писар. Аз онҳо {{ faculty.free_students_count }} нафар ройгон ва {{ faculty.contract_students_count }} нафар шартномавӣ ҳастанд.</p></article>
+    <article class="feature-card"><span class="feature-icon icon-orange">◉</span><span class="feature-number">02</span><h3>{{ faculty.teachers_count }} омӯзгор</h3><p>{{ faculty.main_teachers_count }} нафар омӯзгори асосӣ ({{ faculty.main_teachers_percent }}%) ва {{ faculty.associate_teachers_count }} нафар омӯзгори ҳамкор ({{ faculty.associate_teachers_percent }}%). Ҳамагӣ {{ faculty.academic_degree_teachers_count }} нафар унвонҳои илмӣ доранд.</p></article>
+    <article class="feature-card"><span class="feature-icon icon-green">⌘</span><span class="feature-number">03</span><h3>{{ faculty.specialties_count }} ихтисос</h3><p>Таҷрибаи таълимӣ бо забони {{ faculty.study_languages }} ва фарогирии дараҷаҳои академӣ дар гурӯҳҳои таҳсил.</p></article>
+    <article class="feature-card"><span class="feature-icon icon-blue">✦</span><span class="feature-number">04</span><h3>Таълим ва илм</h3><p>Факултет фаъолияти таълимӣ, методӣ ва илмиро бо иштироки 51 нафар омӯзгор пеш мебарад.</p></article>
+  </div>
+</section>
+<section class="section container intro-section">
+  <div class="section-heading"><div><span class="section-kicker" data-i18n="discover">КАШФ КУНЕД</span><h2 data-i18n="choose_path">Роҳи худро интихоб кунед</h2></div><p data-i18n="discover_text">Ҳамаи маълумоти муҳим барои донишҷӯён ва довталабон — дар як ҷо.</p></div>
+  <div class="feature-grid">
+    <a class="feature-card" href="/leadership"><span class="feature-icon icon-purple">✦</span><span class="feature-number">01</span><h3 data-i18n="leadership">Роҳбарият</h3><p data-i18n="leadership_text">Бо дастаи роҳбарии факултет шинос шавед.</p><span class="card-arrow">↗</span></a>
+    <a class="feature-card" href="/specialties"><span class="feature-icon icon-orange">⌘</span><span class="feature-number">02</span><h3 data-i18n="specialties">Ихтисосҳо</h3><p data-i18n="specialties_text">Самти таҳсил ва шавқи худро пайдо кунед.</p><span class="card-arrow">↗</span></a>
+    <a class="feature-card" href="/schedule"><span class="feature-icon icon-green">◷</span><span class="feature-number">03</span><h3 data-i18n="schedule">Ҷадвали дарсҳо</h3><p data-i18n="schedule_text">Ҷадвали ҳафтаи тоқ ва ҷуфтро бинед.</p><span class="card-arrow">↗</span></a>
+    <a class="feature-card" href="/announcements"><span class="feature-icon icon-blue">↗</span><span class="feature-number">04</span><h3 data-i18n="announcements">Эълонҳо</h3><p data-i18n="announcements_text">Огоҳӣ ва хабарҳои муҳимро пайгирӣ кунед.</p><span class="card-arrow">↗</span></a>
+  </div>
+</section>
+<section class="section news-band"><div class="container"><div class="section-heading"><div><span class="section-kicker" data-i18n="latest_news">НАВИГАРИҲО</span><h2 data-i18n="news">Хабарҳо</h2></div><a class="text-link" href="/news" data-i18n="all_news">Ҳамаи хабарҳо <span>→</span></a></div>
+  {% if news %}<div class="post-grid">{% for post in news %}<a class="post-card" href="/posts/{{ post.id }}">{% if post.image %}<img src="{{ post.image }}" alt="">{% else %}<div class="post-placeholder"><span>NEWS / {{ "%02d"|format(loop.index) }}</span><b>Ф</b></div>{% endif %}<div class="post-card-copy"><small>{{ post.created_at }}</small><h3>{{ post.title }}</h3><span class="read-more" data-i18n="read_more">Муфассал →</span></div></a>{% endfor %}</div>{% else %}<div class="empty-state"><span class="empty-icon">✳</span><p data-i18n="no_news">Ҳоло хабар нашр нашудааст.</p></div>{% endif %}
+</div></section>
+<section class="container announcement-strip"><div class="strip-symbol">!</div><div><span class="section-kicker" data-i18n="important">МУҲИМ</span><h2 data-i18n="stay_updated">Аз эълонҳо бохабар бошед</h2><p data-i18n="stay_updated_text">Маълумоти тоза дар бораи ҳаёти донишҷӯӣ ва чорабиниҳо.</p></div><a class="button button-dark" href="/announcements" data-i18n="view_announcements">Дидани эълонҳо <span>↗</span></a></section>
+{% endblock %}

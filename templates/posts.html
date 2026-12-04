@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} · Факултет{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><span>{{ page_title }}</span></div><span class="section-kicker">{% if category == 'news' %}НАВИГАРИҲО{% else %}ОГОҲИҲО{% endif %}</span><h1>{{ page_title }}</h1><p>Маълумоти нав ва муҳим аз ҳаёти факултет.</p></div></section>
+<section class="section container">{% if posts %}<div class="post-grid">{% for post in posts %}<a class="post-card" href="/posts/{{ post.id }}">{% if post.image %}<img src="{{ post.image }}" alt="Тасвир барои {{ post.title }}">{% else %}<div class="post-placeholder"><span>{{ page_title|upper }}</span><b>Ф</b></div>{% endif %}<div class="post-card-copy"><small>{{ post.created_at }}</small><h3>{{ post.title }}</h3><p>{{ post.body|striptags|truncate(135) }}</p><span class="read-more">Муфассал →</span></div></a>{% endfor %}</div>{% else %}<div class="empty-state"><span class="empty-icon">{% if category == 'news' %}✳{% else %}!{% endif %}</span><h2>Ҳоло мавод нашр нашудааст</h2><p>Баъдтар боздид кунед — хабару эълонҳо дар ин ҷо пайдо мешаванд.</p></div>{% endif %}</section>
+{% endblock %}

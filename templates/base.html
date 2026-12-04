@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>{% block title %}Факултети соҳибкорӣ ва менеҷменти байналмилалӣ{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/site.css') }}">
+  <script defer src="{{ url_for('static', path='/js/site.js') }}"></script>
+</head>
+<body>
+  <div class="topline"><div class="container topline-inner"><span data-i18n="university">Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон</span><a href="mailto:info@iutet.tj">info@iutet.tj</a></div></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="{{ url_for('static', path='/img/факултет.jpg') }}" alt="Нишони факултет">
+        <span class="brand-copy"><strong>СОҲИБКОРӢ</strong><small>ВА МЕНЕҶМЕНТИ БАЙНАЛМИЛАЛӢ</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Кушодани меню" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Менюи асосӣ">
+        <a href="/" data-i18n="home">Асосӣ</a>
+        <a href="/leadership" data-i18n="leadership">Роҳбарият</a>
+        <a href="/specialties" data-i18n="specialties">Ихтисосҳо</a>
+        <a href="/schedule" data-i18n="schedule">Ҷадвали дарсҳо</a>
+        <a href="/news" data-i18n="news">Хабарҳо</a>
+        <a href="/announcements" data-i18n="announcements">Эълонҳо</a>
+      </nav>
+      <div class="header-tools">
+        <label class="sr-only" for="language-select">Забон</label>
+        <select id="language-select" class="language-select" aria-label="Интихоби забон">
+          <option value="tg">ТҶ</option><option value="ru">РУ</option><option value="en">EN</option>
+        </select>
+        <button class="theme-toggle" type="button" aria-label="Иваз кардани реҷаи ранг"><span class="theme-icon">☾</span></button>
+        <a class="login-link" href="/admin/login" data-i18n="login">Воридшавӣ</a>
+      </div>
+    </div>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><img class="brand-mark" src="{{ url_for('static', path='/img/донишгох.jpg') }}" alt="Нишони донишгоҳ"><div><strong>Факултети соҳибкорӣ ва менеҷменти байналмилалӣ</strong><p data-i18n="footer_note">Омӯзиш. Рушд. Имкониятҳои нав.</p></div></div>
+      <div><h3 data-i18n="contact">Тамос</h3><address>Ҷумҳурии Тоҷикистон, 734055,<br>ш. Душанбе, х. Борбад, 48/5</address></div>
+      <div><h3 data-i18n="contact_details">Маълумоти тамос</h3><a href="tel:+992372348802">+992(37) 234-88-02</a><a href="tel:+992372348824">+992(37) 234-88-24</a><a href="mailto:rectorate@iutet.tj">rectorate@iutet.tj</a><a href="mailto:info@iutet.tj">info@iutet.tj</a><a href="https://www.iutet.tj">www.iutet.tj</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> <span data-i18n="rights">Ҳамаи ҳуқуқҳо ҳифз шудаанд</span></span><a href="https://www.iutet.tj">iutet.tj</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+from typing import Any
+
+import psycopg
+from psycopg.rows import dict_row
+
+from config import DATABASE_URL
+
+if not DATABASE_URL.startswith(("postgres://", "postgresql://")):
+    raise RuntimeError("DATABASE_URL-и PostgreSQL бояд дар муҳит ё файли .env муайян шавад")
+
+
+class PostgreSQLConnection:
+    def __init__(self, connection: psycopg.Connection[Any]):
+        self._connection = connection
+
+    def __enter__(self):
+        self._connection.__enter__()
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        return self._connection.__exit__(exc_type, exc_value, traceback)
+
+    def close(self) -> None:
+        self._connection.close()
+
+    def execute(self, sql: str, parameters=()):
+        return self._connection.execute(sql.replace("?", "%s"), parameters)
+
+
+def connect_db() -> PostgreSQLConnection:
+    return PostgreSQLConnection(
+        psycopg.connect(DATABASE_URL, row_factory=dict_row)
+    )
+
+
+def init_db() -> None:
+    with psycopg.connect(DATABASE_URL) as db:
+        db.execute(
+            """
+            CREATE TABLE IF NOT EXISTS schedule (
+                id BIGSERIAL PRIMARY KEY,
+                department_slug TEXT NOT NULL,
+                specialty_slug TEXT NOT NULL,
+                group_name TEXT NOT NULL,
+                week_type TEXT NOT NULL CHECK (week_type IN ('odd', 'even')),
+                day TEXT NOT NULL,
+                start_time TEXT NOT NULL,
+                end_time TEXT NOT NULL,
+                subject TEXT NOT NULL,
+                room TEXT NOT NULL,
+                teacher TEXT NOT NULL
+            )
+            """
+        )
+        db.execute(
+            """
+            CREATE TABLE IF NOT EXISTS schedule_specialties (
+                specialty_slug TEXT PRIMARY KEY,
+                department_slug TEXT NOT NULL,
+                name TEXT NOT NULL,
+                study_language TEXT NOT NULL,
+                group_mode TEXT NOT NULL CHECK (group_mode IN ('single', 'ab'))
+            )
+            """
+        )
+        db.execute(
+            """
+            CREATE TABLE IF NOT EXISTS posts (
+                id BIGSERIAL PRIMARY KEY,
+                category TEXT NOT NULL CHECK (category IN ('news', 'announcements')),
+                title TEXT NOT NULL,
+                body TEXT NOT NULL,
+                image TEXT,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
