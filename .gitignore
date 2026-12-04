@@ -3,5 +3,6 @@ __pycache__/
 *.py[cod]
 .env
 site.db
+*.db
 static/uploads/*
 !static/uploads/.gitkeep
