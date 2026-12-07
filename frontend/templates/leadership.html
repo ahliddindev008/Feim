@@ -1,6 +1,0 @@
-{% extends "base.html" %}
-{% block title %}Роҳбарият · Факултет{% endblock %}
-{% block content %}
-<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><span>Роҳбарият</span></div><span class="section-kicker">ДАСТАИ МО</span><h1>Роҳбарияти факултет</h1><p>Бо роҳбарият ва шахсони масъули факултети мо шинос шавед.</p></div></section>
-<section class="section container"><div class="people-grid">{% for person in people %}<a class="person-card" href="/leadership/{{ person.id }}"><div class="person-image"><img src="{{ url_for('static', path='/img/' + person.image) }}" alt="{{ person.name }}"><span class="person-arrow">↗</span></div><div class="person-copy"><span class="person-role">{{ person.role }}</span><h2>{{ person.name }}</h2><p>{{ person.summary }}</p><span class="text-link">Маълумоти бештар <span>→</span></span></div></a>{% endfor %}</div></section>
-{% endblock %}

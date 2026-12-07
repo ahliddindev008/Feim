@@ -55,7 +55,8 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; img-src 'self' data:; "
             "style-src 'self' 'unsafe-inline'; script-src 'self'; "
-            "font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+            "font-src 'self'; frame-ancestors 'none'; base-uri 'self'; "
+            "form-action 'self' https://feim-l041.onrender.com"
         )
         if ENVIRONMENT == "production":
             response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"

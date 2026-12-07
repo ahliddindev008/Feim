@@ -1,11 +1,10 @@
-import uuid
 from datetime import time
 from pathlib import Path
 
 from fastapi import HTTPException, Request, UploadFile
 from fastapi.templating import Jinja2Templates
 
-from .config import ALLOWED_IMAGE_TYPES, DAYS, FRONTEND_ROOT, UPLOAD_DIR, WEEK_LABELS
+from .config import ALLOWED_IMAGE_TYPES, DAYS, FRONTEND_ROOT, WEEK_LABELS
 from .database import connect_db
 from .faculty_data import DEPARTMENTS
 
@@ -13,11 +12,11 @@ from .faculty_data import DEPARTMENTS
 templates = Jinja2Templates(directory=FRONTEND_ROOT / "templates")
 
 
-def render(request: Request, template: str, **context):
+def render(request: Request, page: str, **context):
     return templates.TemplateResponse(
         request=request,
-        name=template,
-        context={"request": request, **context},
+        name="index.html",
+        context={"request": request, "page": page, **context},
     )
 
 
@@ -62,10 +61,11 @@ def get_post(post_id: int):
         post = db.execute("SELECT * FROM posts WHERE id = ?", (post_id,)).fetchone()
     if post is None:
         raise HTTPException(status_code=404, detail="Мавод ёфт нашуд")
+    post["image_url"] = f"/posts/{post['id']}/image" if post.get("image_data") else None
     return post
 
 
-async def save_image(image: UploadFile | None) -> str | None:
+async def save_post_image(image: UploadFile | None) -> tuple[bytes, str] | None:
     if image is None or not image.filename:
         return None
     extension = Path(image.filename).suffix.lower()
@@ -83,17 +83,7 @@ async def save_image(image: UploadFile | None) -> str | None:
     )
     if not valid_signature:
         raise HTTPException(status_code=400, detail="Файли интихобшуда тасвири дуруст нест")
-    filename = f"{uuid.uuid4().hex}{extension}"
-    (UPLOAD_DIR / filename).write_bytes(content)
-    return f"/static/uploads/{filename}"
-
-
-def cleanup_image(image_url: str | None) -> None:
-    if not image_url or not image_url.startswith("/static/uploads/"):
-        return
-    filename = Path(image_url).name
-    (UPLOAD_DIR / filename).unlink(missing_ok=True)
-
+    return content, ALLOWED_IMAGE_TYPES[extension]
 
 def validate_schedule(
     department_slug: str,

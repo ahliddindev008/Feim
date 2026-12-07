@@ -70,8 +70,12 @@ def init_db() -> None:
                 category TEXT NOT NULL CHECK (category IN ('news', 'announcements')),
                 title TEXT NOT NULL,
                 body TEXT NOT NULL,
-                image TEXT,
+                image_data BYTEA,
+                image_type TEXT,
                 created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
             )
             """
         )
+        db.execute("ALTER TABLE posts ADD COLUMN IF NOT EXISTS image_data BYTEA")
+        db.execute("ALTER TABLE posts ADD COLUMN IF NOT EXISTS image_type TEXT")
+        db.execute("ALTER TABLE posts DROP COLUMN IF EXISTS image")

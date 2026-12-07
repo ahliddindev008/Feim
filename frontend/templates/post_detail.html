@@ -1,6 +1,0 @@
-{% extends "base.html" %}
-{% block title %}{{ post.title }} · Факултет{% endblock %}
-{% block content %}
-<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><a href="{% if post.category == 'news' %}/news{% else %}/announcements{% endif %}">{% if post.category == 'news' %}Хабарҳо{% else %}Эълонҳо{% endif %}</a><span>/</span><span>Мавод</span></div><span class="section-kicker">{% if post.category == 'news' %}ХАБАР{% else %}ЭЪЛОН{% endif %} · {{ post.created_at }}</span><h1>{{ post.title }}</h1></div></section>
-<article class="container article-content">{% if post.image %}<img class="article-image" src="{{ post.image }}" alt="Тасвир барои {{ post.title }}">{% endif %}<div class="article-body">{{ post.body }}</div><a class="back-link" href="{% if post.category == 'news' %}/news{% else %}/announcements{% endif %}">← Бозгашт ба рӯйхат</a></article>
-{% endblock %}

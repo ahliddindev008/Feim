@@ -30,9 +30,6 @@ if ENVIRONMENT == "production":
     if not COOKIE_SECURE:
         raise RuntimeError("COOKIE_SECURE=true is required in production")
 FRONTEND_ROOT = ROOT / "frontend"
-UPLOAD_DIR = FRONTEND_ROOT / "static" / "uploads"
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-
 WEEK_LABELS = {"odd": "Ҳафтаи тоқ", "even": "Ҳафтаи ҷуфт"}
 DAYS = ["Душанбе", "Сешанбе", "Чоршанбе", "Панҷшанбе", "Ҷумъа", "Шанбе"]
 ALLOWED_IMAGE_TYPES = {

@@ -1,5 +1,0 @@
-{% extends "base.html" %}
-{% block title %}Воридшавии админ · Факултет{% endblock %}
-{% block content %}
-<section class="login-section"><div class="login-card"><div class="login-emblem">БС</div><span class="section-kicker">ПАНЕЛИ ИДОРАКУНӢ</span><h1>Воридшавии админ</h1><p>Барои идора кардани ҷадвал, хабарҳо ва эълонҳо ворид шавед.</p>{% if error %}<div class="form-error" role="alert">{{ error }}</div>{% endif %}<form method="post" action="/admin/login" class="form-stack"><label>Логин<input name="username" autocomplete="username" required></label><label>Рамз<input type="password" name="password" autocomplete="current-password" required></label><button class="button button-dark button-wide" type="submit">Ворид шудан <span>→</span></button></form><a class="back-link" href="/">← Бозгашт ба сомона</a></div></section>
-{% endblock %}

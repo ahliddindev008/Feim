@@ -12,10 +12,20 @@ router = APIRouter()
 def home(request: Request):
     with connect_db() as db:
         news = db.execute(
-            "SELECT * FROM posts WHERE category = 'news' ORDER BY id DESC LIMIT 3"
+            """
+            SELECT *, CASE WHEN image_data IS NOT NULL
+                THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
+            FROM posts WHERE category = 'news'
+            ORDER BY id DESC LIMIT 3
+            """
         ).fetchall()
         announcements = db.execute(
-            "SELECT * FROM posts WHERE category = 'announcements' ORDER BY id DESC LIMIT 3"
+            """
+            SELECT *, CASE WHEN image_data IS NOT NULL
+                THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
+            FROM posts WHERE category = 'announcements'
+            ORDER BY id DESC LIMIT 3
+            """
         ).fetchall()
     return render(
         request,

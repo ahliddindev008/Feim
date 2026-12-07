@@ -1,3 +1,15 @@
+const BACKEND_URL = (window.BACKEND_URL || "").replace(/\/$/, "");
+
+if (BACKEND_URL) {
+  document.querySelectorAll('a[href^="/"], form[action^="/"], img[src^="/"]').forEach((element) => {
+    const attribute = element.tagName === "FORM" ? "action" : element.tagName === "IMG" ? "src" : "href";
+    const value = element.getAttribute(attribute);
+    if (value?.startsWith("/") && !value.startsWith("//")) {
+      element.setAttribute(attribute, `${BACKEND_URL}${value}`);
+    }
+  });
+}
+
 const translations = {
   tg: {
     university: "Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон", home: "Асосӣ",

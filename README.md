@@ -1,15 +1,8 @@
 # Сомонаи факултети соҳибкорӣ ва менеҷменти байналмилалӣ
 
-## Оғози кор
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-uvicorn backend.main:app --reload
 ```
 
-Сомона дар `http://127.0.0.1:8000` дастрас мешавад. Маълумоти воридшавии админ аз файли `.env` хонда мешавад:
+Барои кор кардани backend маълумоти воридшавии админ аз Environment Variables ё файли `.env` хонда мешавад:
 
 ```env
 ENVIRONMENT=development
@@ -48,5 +41,5 @@ DATABASE_URL=postgresql://username:password@ep-example.region.aws.neon.tech/neon
 - `backend/database.py` — пайвастшавӣ ба PostgreSQL/Neon ва сохтани ҷадвалҳо.
 - `backend/services.py` — функсияҳои умумии санҷиш, паймоиш ва кор бо тасвирҳо.
 - `backend/routes/` — route-ҳои саҳифаи асосӣ, роҳбарият, ихтисосҳо, ҷадвал, хабарҳо ва панели админ.
-- `frontend/templates/` — HTML-шаблонҳо.
+- `frontend/templates/index.html` — ҳамаи HTML-шаблонҳои сомона.
 - `frontend/static/` — CSS, JavaScript, тасвирҳо ва боргириҳо.

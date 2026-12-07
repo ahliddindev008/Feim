@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="tg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>{% if page == 'admin.html' %}Панели идоракунӣ · Факултет
+{% elif page == 'departments.html' %}{{ page_title }} · Факултет
+{% elif page == 'home.html' %}Асосӣ · Факултети соҳибкорӣ
+{% elif page == 'leadership.html' %}Роҳбарият · Факултет
+{% elif page == 'login.html' %}Воридшавии админ · Факултет
+{% elif page == 'person.html' %}{{ person.name }} · Роҳбарият
+{% elif page == 'post_detail.html' %}{{ post.title }} · Факултет
+{% elif page == 'posts.html' %}{{ page_title }} · Факултет
+{% elif page == 'schedule_detail.html' %}{{ week_title }} · {{ group_label }}
+{% elif page == 'specialties.html' %}{{ department.name }} · Ихтисосҳо
+{% elif page == 'specialty.html' %}{{ specialty.name }} · Факултет
+{% elif page == 'weeks.html' %}Гурӯҳи {{ group_name }} · Ҷадвал
+{% else %}Факултети соҳибкорӣ ва менеҷменти байналмилалӣ{% endif %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}?v=5">
+  <script src="{{ url_for('static', path='/js/config.js') }}"></script>
+  <script defer src="{{ url_for('static', path='/js/scripts.js') }}"></script>
+</head>
+<body>
+  <div class="topline"><div class="container topline-inner"><span data-i18n="university">Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон</span><a href="mailto:info@iutet.tj">info@iutet.tj</a></div></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="{{ url_for('static', path='/img/факултет.jpg') }}" alt="Нишони факултет">
+        <span class="brand-copy"><strong>СОҲИБКОРӢ</strong><small>ВА МЕНЕҶМЕНТИ БАЙНАЛМИЛАЛӢ</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Кушодани меню" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Менюи асосӣ">
+        <a href="/" data-i18n="home">Асосӣ</a>
+        <a href="/leadership" data-i18n="leadership">Роҳбарият</a>
+        <a href="/specialties" data-i18n="specialties">Ихтисосҳо</a>
+        <a href="/schedule" data-i18n="schedule">Ҷадвали дарсҳо</a>
+        <a href="/news" data-i18n="news">Хабарҳо</a>
+        <a href="/announcements" data-i18n="announcements">Эълонҳо</a>
+      </nav>
+      <div class="header-tools">
+        <label class="sr-only" for="language-select">Забон</label>
+        <select id="language-select" class="language-select" aria-label="Интихоби забон">
+          <option value="tg">ТҶ</option><option value="ru">РУ</option><option value="en">EN</option>
+        </select>
+        <button class="theme-toggle" type="button" aria-label="Иваз кардани реҷаи ранг"><span class="theme-icon">☾</span></button>
+        <a class="login-link" href="/admin/login" data-i18n="login">Воридшавӣ</a>
+      </div>
+    </div>
+  </header>
+  <main>
+{% if page == 'admin.html' %}
+<section class="page-hero admin-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><span>Админ</span></div><span class="section-kicker">ПАНЕЛИ ИДОРАКУНӢ</span><h1>Идоракунии факултет</h1><p>Ҷадвали дарсҳо, хабарҳо ва эълонҳоро аз як ҷо идора кунед.</p><form method="post" action="/admin/logout"><button class="button button-outline" type="submit">Баромадан ↗</button></form></div></section>
+<div class="container admin-layout">
+  <aside class="admin-sidebar"><a href="#schedule">◷ <span>Ҷадвали дарсҳо</span></a><a href="#posts">✳ <span>Хабарҳо ва эълонҳо</span></a><a href="/"><span>↗</span><span>Сомонаро дидан</span></a></aside>
+  <div class="admin-content">
+    <section class="admin-section" id="schedule"><div class="admin-section-heading"><div><span class="section-kicker">ҶАДВАЛИ ДАРСҲО</span><h2>Иловаи дарс</h2></div><span class="admin-count">{{ schedule_rows|length }} сабт</span></div>
+      <form class="admin-form form-grid" method="post" action="/admin/schedule/create">
+        <label>Кафедра<select name="department_slug" class="department-picker" required>{% for department in departments %}<option value="{{ department.slug }}">{{ department.name }}</option>{% endfor %}</select></label>
+        <label>Ихтисос<input name="specialty_name" placeholder="Номи ихтисос" required></label>
+        <label>Забони таҳсил<input name="study_language" placeholder="Масалан: тоҷикӣ, русӣ ё англисӣ" required></label>
+        <label>Навъи гурӯҳ<select name="group_mode" class="group-mode-picker" required><option value="single">Як гурӯҳ</option><option value="ab">Гурӯҳҳои А ва Б</option></select></label>
+        <label>Гурӯҳ<select name="group_name" class="group-picker" required><option value="all">Як гурӯҳ</option><option value="А">А</option><option value="Б">Б</option></select></label>
+        <label>Ҳафта<select name="week_type"><option value="odd">Ҳафтаи тоқ</option><option value="even">Ҳафтаи ҷуфт</option></select></label>
+        <label>Рӯз<select name="day">{% for day in days %}<option>{{ day }}</option>{% endfor %}</select></label>
+        <label>Оғози дарс<input type="time" name="start_time" required></label>
+        <label>Анҷоми дарс<input type="time" name="end_time" required></label>
+        <label>Фан<input name="subject" placeholder="Номи фан" required></label>
+        <label>Аудитория<input name="room" placeholder="Масалан: 204" required></label>
+        <label>Омӯзгор<input name="teacher" placeholder="Ному насаби омӯзгор" required></label>
+        <div class="form-actions"><button class="button button-dark" type="submit">+ Илова кардани дарс</button></div>
+      </form>
+      <p class="muted-copy">Ихтисос, забони таҳсил ва навъи гурӯҳро ҳамин ҷо ворид кунед. Агар ихтисос аллакай бошад, номи онро айнан такрор кунед.</p>
+      <div class="admin-record-list"><h3>Сабтҳои ҷадвал <span>{{ schedule_rows|length }}</span></h3>
+        {% for row in schedule_rows %}<details class="record-card"><summary><span class="record-badge">{{ row.group_name }}</span><span class="record-title">{{ row.subject }}</span><span class="record-meta">{{ row.day }} · {{ row.start_time }} · {{ week_labels[row.week_type] }}</span><span class="record-chevron">⌄</span></summary>
+          <form class="admin-form form-grid compact-form" method="post" action="/admin/schedule/{{ row.id }}/update">
+            <label>Кафедра<select name="department_slug" class="department-picker" required>{% for department in departments %}<option value="{{ department.slug }}" {% if row.department_slug == department.slug %}selected{% endif %}>{{ department.name }}</option>{% endfor %}</select></label>
+            <label>Ихтисос<select name="specialty_slug" class="specialty-picker" required>{% for specialty in schedule_specialties %}<option value="{{ specialty.specialty_slug }}" data-department="{{ specialty.department_slug }}" data-group-mode="{{ specialty.group_mode }}" {% if row.specialty_slug == specialty.specialty_slug %}selected{% endif %}>{{ specialty.name }} · {{ specialty.study_language }}</option>{% endfor %}</select></label>
+            <label>Гурӯҳ<select name="group_name" class="group-picker" required><option value="all" {% if row.group_name == 'all' %}selected{% endif %}>Як гурӯҳ</option><option value="А" {% if row.group_name == 'А' %}selected{% endif %}>А</option><option value="Б" {% if row.group_name == 'Б' %}selected{% endif %}>Б</option></select></label>
+            <label>Ҳафта<select name="week_type"><option value="odd" {% if row.week_type == 'odd' %}selected{% endif %}>Ҳафтаи тоқ</option><option value="even" {% if row.week_type == 'even' %}selected{% endif %}>Ҳафтаи ҷуфт</option></select></label>
+            <label>Рӯз<select name="day">{% for day in days %}<option {% if row.day == day %}selected{% endif %}>{{ day }}</option>{% endfor %}</select></label>
+            <label>Оғози дарс<input type="time" name="start_time" value="{{ row.start_time }}" required></label>
+            <label>Анҷоми дарс<input type="time" name="end_time" value="{{ row.end_time }}" required></label>
+            <label>Фан<input name="subject" value="{{ row.subject }}" required></label><label>Аудитория<input name="room" value="{{ row.room }}" required></label><label>Омӯзгор<input name="teacher" value="{{ row.teacher }}" required></label>
+            <div class="form-actions"><button class="button button-dark" type="submit">Захира кардани тағйирот</button></div>
+          </form><form method="post" action="/admin/schedule/{{ row.id }}/delete" class="delete-form" onsubmit="return confirm('Ин сабти ҷадвал нест карда шавад?')"><button class="button button-danger" type="submit">Нест кардан</button></form>
+        </details>{% else %}<p class="muted-copy">Ҳоло сабти ҷадвал нест.</p>{% endfor %}
+      </div>
+    </section>
+    <section class="admin-section" id="posts"><div class="admin-section-heading"><div><span class="section-kicker">МУНДАРИҶА</span><h2>Хабарҳо ва эълонҳо</h2></div><span class="admin-count">{{ posts|length }} мавод</span></div>
+      <form class="admin-form form-grid post-form" method="post" action="/admin/posts/create" enctype="multipart/form-data">
+        <label>Навъи мавод<select name="category"><option value="news">Хабар</option><option value="announcements">Эълон</option></select></label>
+        <label>Сарлавҳа<input name="title" placeholder="Сарлавҳаи хабар ё эълон" required></label>
+        <label class="full-field">Матни пурра<textarea name="body" rows="5" placeholder="Маълумоти муфассал..." required></textarea></label>
+        <label class="full-field">Расм <span class="field-hint">JPG, PNG ё WEBP · то 5 МБ</span><input type="file" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label>
+        <div class="form-actions"><button class="button button-dark" type="submit">+ Нашр кардан</button></div>
+      </form>
+      <div class="admin-record-list"><h3>Маводи нашршуда <span>{{ posts|length }}</span></h3>
+        {% for post in posts %}<details class="record-card post-record"><summary>{% if post.image_url %}<img class="record-thumb" src="{{ post.image_url }}" alt="">{% else %}<span class="record-thumb thumb-empty">Ф</span>{% endif %}<span class="record-title">{{ post.title }}</span><span class="record-meta">{% if post.category == 'news' %}Хабар{% else %}Эълон{% endif %} · {{ post.created_at }}</span><span class="record-chevron">⌄</span></summary>
+          <form class="admin-form form-grid compact-form" method="post" action="/admin/posts/{{ post.id }}/update" enctype="multipart/form-data">
+            <label>Навъи мавод<select name="category"><option value="news" {% if post.category == 'news' %}selected{% endif %}>Хабар</option><option value="announcements" {% if post.category == 'announcements' %}selected{% endif %}>Эълон</option></select></label>
+            <label>Сарлавҳа<input name="title" value="{{ post.title }}" required></label>
+            <label class="full-field">Матни пурра<textarea name="body" rows="5" required>{{ post.body }}</textarea></label>
+            {% if post.image_url %}<div class="current-image"><img src="{{ post.image_url }}" alt=""><span>Расми ҷорӣ</span></div>{% endif %}
+            <label class="full-field">Иваз кардани расм <span class="field-hint">Агар файл интихоб нашавад, расми ҷорӣ мемонад.</span><input type="file" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label>
+            <div class="form-actions"><button class="button button-dark" type="submit">Захира кардани тағйирот</button></div>
+          </form><form method="post" action="/admin/posts/{{ post.id }}/delete" class="delete-form" onsubmit="return confirm('Ин мавод ва расмаш нест карда шавад?')"><button class="button button-danger" type="submit">Нест кардан</button></form>
+        </details>{% else %}<p class="muted-copy">Ҳоло хабар ё эълон нест.</p>{% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+
+{% elif page == 'departments.html' %}
+<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><span>{{ page_title }}</span></div><span class="section-kicker">ТАҲСИЛ ДАР ФАКУЛТЕТ</span><h1>{{ page_title }}</h1><p>Кафедраро интихоб кунед, то ихтисосҳо ва маълумоти таҳсилро бинед.</p></div></section>
+<section class="section container">
+  <div class="section-heading">
+    <div><span class="section-kicker">СЕ КАФЕДРА</span><h2>Кафедраҳои факултет</h2></div>
+    <span class="muted-count">11 ИХТИСОС</span>
+  </div>
+  <div class="department-grid">
+    {% for department in departments %}
+    <a class="department-card" href="{% if schedule_mode %}/schedule/{{ department.slug }}{% else %}/specialties/{{ department.slug }}{% endif %}">
+      <span class="department-index">0{{ loop.index }}</span>
+      <span class="department-icon">{% if loop.index == 1 %}◈{% elif loop.index == 2 %}⌘{% else %}◎{% endif %}</span>
+      <h2>{{ department.name }}</h2>
+      <p>{{ department.description }}</p>
+      <span class="department-footer"><span>{% if schedule_mode %}{{ department.specialty_count }}{% else %}{{ department.specialties|length }}{% endif %} ихтисос</span><b>↗</b></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% elif page == 'home.html' %}
+<section class="hero">
+  <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero_tag">Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон</span></span>
+      <h1 data-i18n="hero_title">Дониш имрӯз.<br><em>Имконият фардо.</em></h1>
+      <p data-i18n="hero_text">Факултети соҳибкорӣ ва менеҷменти байналмилалӣ — макони дониш, ташаббус ва рушди пешвоёни оянда.</p>
+      <div class="hero-actions"><a class="button button-light" href="/specialties" data-i18n="explore_specialties">Ихтисосҳоро бинед <span>↗</span></a><a class="text-link light-link" href="/leadership" data-i18n="meet_team">Бо роҳбарият шинос шавед <span>→</span></a></div>
+      <div class="hero-stats"><div><strong>03</strong><span data-i18n="departments">Кафедра</span></div><div><strong>{{ faculty.specialties_count }}</strong><span data-i18n="study_programs">Ихтисос</span></div><div><strong>{{ faculty.students_count }}</strong><span>Донишҷӯ</span></div></div>
+    </div>
+  </div>
+  <div class="hero-bottom-line"></div>
+</section>
+<section class="section container intro-section">
+  <div class="section-heading"><div><span class="section-kicker">МАЪЛУМОТИ ФАКУЛТЕТ</span><h2>Факултет дар рақамҳо</h2></div></div>
+  <div class="faculty-photo-banner">
+    <img src="{{ url_for('static', path='/img/донишгоҳ.jpg') }}" alt="Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон">
+  </div>
+  <p class="faculty-foundation">{{ faculty.foundation_decision }} дар заминаи Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон ташкил гардидааст.</p>
+  <div class="feature-grid">
+    <article class="feature-card"><span class="feature-icon icon-purple">▦</span><span class="feature-number">01</span><h3>{{ faculty.students_count }} донишҷӯ</h3><p>{{ faculty.girls_count }} духтар ва {{ faculty.boys_count }} писар. Аз онҳо {{ faculty.free_students_count }} нафар ройгон ва {{ faculty.contract_students_count }} нафар шартномавӣ ҳастанд.</p></article>
+    <article class="feature-card"><span class="feature-icon icon-orange">◉</span><span class="feature-number">02</span><h3>{{ faculty.teachers_count }} омӯзгор</h3><p>{{ faculty.main_teachers_count }} нафар омӯзгори асосӣ ({{ faculty.main_teachers_percent }}%) ва {{ faculty.associate_teachers_count }} нафар омӯзгори ҳамкор ({{ faculty.associate_teachers_percent }}%). Ҳамагӣ {{ faculty.academic_degree_teachers_count }} нафар унвонҳои илмӣ доранд.</p></article>
+    <article class="feature-card"><span class="feature-icon icon-green">⌘</span><span class="feature-number">03</span><h3>{{ faculty.specialties_count }} ихтисос</h3><p>Таҷрибаи таълимӣ бо забони {{ faculty.study_languages }} ва фарогирии дараҷаҳои академӣ дар гурӯҳҳои таҳсил.</p></article>
+    <article class="feature-card"><span class="feature-icon icon-blue">✦</span><span class="feature-number">04</span><h3>Таълим ва илм</h3><p>Факултет фаъолияти таълимӣ, методӣ ва илмиро бо иштироки 51 нафар омӯзгор пеш мебарад.</p></article>
+  </div>
+</section>
+<section class="section container intro-section">
+  <div class="section-heading"><div><span class="section-kicker" data-i18n="discover">КАШФ КУНЕД</span><h2 data-i18n="choose_path">Роҳи худро интихоб кунед</h2></div><p data-i18n="discover_text">Ҳамаи маълумоти муҳим барои донишҷӯён ва довталабон — дар як ҷо.</p></div>
+  <div class="feature-grid">
+    <a class="feature-card" href="/leadership"><span class="feature-icon icon-purple">✦</span><span class="feature-number">01</span><h3 data-i18n="leadership">Роҳбарият</h3><p data-i18n="leadership_text">Бо дастаи роҳбарии факултет шинос шавед.</p><span class="card-arrow">↗</span></a>
+    <a class="feature-card" href="/specialties"><span class="feature-icon icon-orange">⌘</span><span class="feature-number">02</span><h3 data-i18n="specialties">Ихтисосҳо</h3><p data-i18n="specialties_text">Самти таҳсил ва шавқи худро пайдо кунед.</p><span class="card-arrow">↗</span></a>
+    <a class="feature-card" href="/schedule"><span class="feature-icon icon-green">◷</span><span class="feature-number">03</span><h3 data-i18n="schedule">Ҷадвали дарсҳо</h3><p data-i18n="schedule_text">Ҷадвали ҳафтаи тоқ ва ҷуфтро бинед.</p><span class="card-arrow">↗</span></a>
+    <a class="feature-card" href="/announcements"><span class="feature-icon icon-blue">↗</span><span class="feature-number">04</span><h3 data-i18n="announcements">Эълонҳо</h3><p data-i18n="announcements_text">Огоҳӣ ва хабарҳои муҳимро пайгирӣ кунед.</p><span class="card-arrow">↗</span></a>
+  </div>
+</section>
+<section class="section news-band"><div class="container"><div class="section-heading"><div><span class="section-kicker" data-i18n="latest_news">НАВИГАРИҲО</span><h2 data-i18n="news">Хабарҳо</h2></div><a class="text-link" href="/news" data-i18n="all_news">Ҳамаи хабарҳо <span>→</span></a></div>
+  {% if news %}<div class="post-grid">{% for post in news %}<a class="post-card" href="/posts/{{ post.id }}">{% if post.image_url %}<img src="{{ post.image_url }}" alt="">{% else %}<div class="post-placeholder"><span>NEWS / {{ "%02d"|format(loop.index) }}</span><b>Ф</b></div>{% endif %}<div class="post-card-copy"><small>{{ post.created_at }}</small><h3>{{ post.title }}</h3><span class="read-more" data-i18n="read_more">Муфассал →</span></div></a>{% endfor %}</div>{% else %}<div class="empty-state"><span class="empty-icon">✳</span><p data-i18n="no_news">Ҳоло хабар нашр нашудааст.</p></div>{% endif %}
+</div></section>
+<section class="container announcement-strip"><div class="strip-symbol">!</div><div><span class="section-kicker" data-i18n="important">МУҲИМ</span><h2 data-i18n="stay_updated">Аз эълонҳо бохабар бошед</h2><p data-i18n="stay_updated_text">Маълумоти тоза дар бораи ҳаёти донишҷӯӣ ва чорабиниҳо.</p></div><a class="button button-dark" href="/announcements" data-i18n="view_announcements">Дидани эълонҳо <span>↗</span></a></section>
+
+{% elif page == 'leadership.html' %}
+<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><span>Роҳбарият</span></div><span class="section-kicker">ДАСТАИ МО</span><h1>Роҳбарияти факултет</h1><p>Бо роҳбарият ва шахсони масъули факултети мо шинос шавед.</p></div></section>
+<section class="section container"><div class="people-grid">{% for person in people %}<a class="person-card" href="/leadership/{{ person.id }}"><div class="person-image"><img src="{{ url_for('static', path='/img/' + person.image) }}" alt="{{ person.name }}"><span class="person-arrow">↗</span></div><div class="person-copy"><span class="person-role">{{ person.role }}</span><h2>{{ person.name }}</h2><p>{{ person.summary }}</p><span class="text-link">Маълумоти бештар <span>→</span></span></div></a>{% endfor %}</div></section>
+
+{% elif page == 'login.html' %}
+<section class="login-section"><div class="login-card"><div class="login-emblem">БС</div><span class="section-kicker">ПАНЕЛИ ИДОРАКУНӢ</span><h1>Воридшавии админ</h1><p>Барои идора кардани ҷадвал, хабарҳо ва эълонҳо ворид шавед.</p>{% if error %}<div class="form-error" role="alert">{{ error }}</div>{% endif %}<form method="post" action="/admin/login" class="form-stack"><label>Логин<input name="username" autocomplete="username" required></label><label>Рамз<input type="password" name="password" autocomplete="current-password" required></label><button class="button button-dark button-wide" type="submit">Ворид шудан <span>→</span></button></form><a class="back-link" href="/">← Бозгашт ба сомона</a></div></section>
+
+{% elif page == 'person.html' %}
+<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><a href="/leadership">Роҳбарият</a><span>/</span><span>{{ person.name }}</span></div><span class="section-kicker">{% if person.profile %}ПРОФИЛИ РОҲБАРИЯТ{% else %}РОҲБАРИЯТИ ФАКУЛТЕТ{% endif %}</span>{% if person.profile %}<h1>Маълумот дар бораи роҳбар</h1><p>Маълумоти касбӣ ва фаъолияти роҳбарияти факултет.</p>{% else %}<h1>{{ person.name }}</h1><p>{{ person.role }}</p>{% endif %}</div></section>
+{% if person.profile %}
+<main class="container section dean-profile">
+  <section class="dean-intro">
+    <div class="dean-photo"><img src="{{ url_for('static', path='/img/' + person.image) }}" alt="{{ person.name }}"></div>
+    <div class="dean-intro-copy"><span class="section-kicker">ШИНОСОӢ БО РОҲБАР</span><h2>{{ person.name }}</h2><p class="dean-role">{{ person.role }}</p><p>{{ person.details }}</p>
+      <div class="dean-credentials"><span>Доктори илмҳои иқтисодӣ</span><span>Дотсент</span><span>Декан · аз соли 2026</span></div>
+      <div class="dean-intro-facts">
+        <article><span>Соли таваллуд</span><strong>{{ person.profile.birth_date }}</strong></article>
+        <article><span>Ҷои таваллуд</span><strong>{{ person.profile.birthplace }}</strong></article>
+        <article><span>Ихтисос</span><strong>{{ person.profile.specialty }}</strong></article>
+        <article class="dean-intro-fact-wide"><span>Таҳсилот</span><strong>{{ person.profile.education }}</strong></article>
+      </div>
+      <div class="dean-contact"><a href="tel:{{ person.profile.phone|replace(' ', '')|replace('(', '')|replace(')', '') }}">☎ {{ person.profile.phone }}</a><a href="mailto:{{ person.profile.email }}">✉ {{ person.profile.email }}</a></div>
+    </div>
+  </section>
+
+  <section class="dean-section">
+    <div class="dean-section-heading"><span class="section-kicker">ПРОФИЛИ РОҲБАР</span><h2>Маълумоти мухтасар</h2></div>
+    <div class="dean-facts">
+      <article><span>Миллат</span><strong>{{ person.profile.nationality }}</strong></article>
+      <article><span>Унвони илмӣ</span><strong>{{ person.profile.academic_title }}</strong></article>
+      <article><span>Забонҳои хориҷӣ</span><strong>{{ person.profile.languages|join(", ") }}</strong></article>
+      <article><span>Вакили Маҷлиси вакилони халқ</span><strong>{{ person.profile.deputy_status }}</strong></article>
+      <article><span>Ҳизбият</span><strong>{{ person.profile.party_membership }}</strong></article>
+      <article><span>Вазъи оилавӣ</span><strong>{{ person.profile.family_status }}</strong></article>
+      <article class="dean-fact-wide"><span>Суроға</span><strong>{{ person.profile.address }}</strong></article>
+    </div>
+  </section>
+
+  <section class="dean-section dean-two-column">
+    <div class="dean-subsection"><div class="dean-section-heading"><span class="section-kicker">ДАСТОВАРДҲО</span><h2>Мукофотҳо</h2></div>
+      <ul class="dean-awards">{% for award in person.profile.awards %}<li><span>✦</span><p>{{ award }}</p></li>{% endfor %}</ul>
+    </div>
+    <div class="dean-subsection dean-research"><div class="dean-section-heading"><span class="section-kicker">ФАЪОЛИЯТИ ИЛМӢ</span><h2>Корҳои илмӣ</h2></div>
+      <p>Рӯйхати корҳои илмӣ ва нашрияҳо дар eLibrary.</p><a class="button button-dark" href="{{ person.profile.elibrary_url }}" target="_blank" rel="noopener noreferrer">Дидан дар eLibrary ↗</a>
+    </div>
+  </section>
+
+  <section class="dean-section">
+    <div class="dean-section-heading"><span class="section-kicker">ТАҶРИБАИ КАСБӢ</span><h2>Кор ва фаъолияти собиқа</h2></div>
+    <div class="dean-career-grid">{% for item in person.profile.experience %}<article class="dean-career-card"><span class="dean-career-date">{{ item.dates }}</span><p>{{ item.position }}</p></article>{% endfor %}</div>
+  </section>
+  <a class="back-link" href="/leadership">← Бозгашт ба роҳбарият</a>
+</main>
+{% else %}
+<section class="container section profile-layout"><div class="profile-photo"><img src="{{ url_for('static', path='/img/' + person.image) }}" alt="{{ person.name }}"></div><div class="profile-detail"><span class="section-kicker">ДАР БОРАИ ВАЗИФА</span><h2>{{ person.role }}</h2><p>{{ person.details }}</p><a class="text-link" href="/leadership">← Бозгашт ба роҳбарият</a></div></section>
+{% endif %}
+
+{% elif page == 'post_detail.html' %}
+<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><a href="{% if post.category == 'news' %}/news{% else %}/announcements{% endif %}">{% if post.category == 'news' %}Хабарҳо{% else %}Эълонҳо{% endif %}</a><span>/</span><span>Мавод</span></div><span class="section-kicker">{% if post.category == 'news' %}ХАБАР{% else %}ЭЪЛОН{% endif %} · {{ post.created_at }}</span><h1>{{ post.title }}</h1></div></section>
+<article class="container article-content">{% if post.image_url %}<img class="article-image" src="{{ post.image_url }}" alt="Тасвир барои {{ post.title }}">{% endif %}<div class="article-body">{{ post.body }}</div><a class="back-link" href="{% if post.category == 'news' %}/news{% else %}/announcements{% endif %}">← Бозгашт ба рӯйхат</a></article>
+
+{% elif page == 'posts.html' %}
+<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><span>{{ page_title }}</span></div><span class="section-kicker">{% if category == 'news' %}НАВИГАРИҲО{% else %}ОГОҲИҲО{% endif %}</span><h1>{{ page_title }}</h1><p>Маълумоти нав ва муҳим аз ҳаёти факултет.</p></div></section>
+<section class="section container">{% if posts %}<div class="post-grid">{% for post in posts %}<a class="post-card" href="/posts/{{ post.id }}">{% if post.image_url %}<img src="{{ post.image_url }}" alt="Тасвир барои {{ post.title }}">{% else %}<div class="post-placeholder"><span>{{ page_title|upper }}</span><b>Ф</b></div>{% endif %}<div class="post-card-copy"><small>{{ post.created_at }}</small><h3>{{ post.title }}</h3><p>{{ post.body|striptags|truncate(135) }}</p><span class="read-more">Муфассал →</span></div></a>{% endfor %}</div>{% else %}<div class="empty-state"><span class="empty-icon">{% if category == 'news' %}✳{% else %}!{% endif %}</span><h2>Ҳоло мавод нашр нашудааст</h2><p>Баъдтар боздид кунед — хабару эълонҳо дар ин ҷо пайдо мешаванд.</p></div>{% endif %}</section>
+
+{% elif page == 'schedule_detail.html' %}
+<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><a href="/schedule">Ҷадвал</a><span>/</span><a href="/schedule/{{ department.slug }}/{{ specialty.slug }}/{{ group_name }}">{{ group_label }}</a><span>/</span><span>{{ week_title }}</span></div><span class="section-kicker">ҶАДВАЛИ ДАРСҲО</span><h1>{{ week_title }}</h1><p>{{ specialty.name }} · {{ group_label }} · Забони таҳсил: {{ specialty.study_language }}</p></div></section>
+<section class="section container"><div class="schedule-toolbar"><div><span class="section-kicker">ФАКУЛТЕТИ СОҲИБКОРӢ</span><h2>{{ department.name }}</h2></div><div class="week-switch"><a class="{% if week_type == 'odd' %}active{% endif %}" href="/schedule/{{ department.slug }}/{{ specialty.slug }}/{{ group_name }}/odd">Ҳафтаи тоқ</a><a class="{% if week_type == 'even' %}active{% endif %}" href="/schedule/{{ department.slug }}/{{ specialty.slug }}/{{ group_name }}/even">Ҳафтаи ҷуфт</a></div></div>
+{% if rows %}<div class="table-wrap"><table class="schedule-table"><thead><tr><th>Рӯз</th><th>Вақт</th><th>Фан</th><th>Аудитория</th><th>Омӯзгор</th></tr></thead><tbody>{% for day in days %}{% for row in rows if row.day == day %}<tr><td><span class="day-label">{{ row.day }}</span></td><td><span class="time-label">{{ row.start_time }} – {{ row.end_time }}</span></td><td><strong>{{ row.subject }}</strong></td><td>{{ row.room }}</td><td>{{ row.teacher }}</td></tr>{% endfor %}{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><span class="empty-icon">◷</span><p>Барои ин гурӯҳ ва ҳафта ҳоло ҷадвал ворид нашудааст.</p><a class="button button-dark" href="/admin/login">Ворид шудан ба панели админ</a></div>{% endif %}<a class="back-link" href="/schedule/{{ department.slug }}/{{ specialty.slug }}/{{ group_name }}">← Бозгашт ба ҳафтаҳо</a></section>
+
+{% elif page == 'specialties.html' %}
+<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><a href="{% if schedule_mode %}/schedule{% else %}/specialties{% endif %}">Кафедраҳо</a><span>/</span><span>{{ department.name }}</span></div><span class="section-kicker">КАФЕДРА</span><h1>{{ department.name }}</h1><p>{{ department.description }}</p></div></section>
+<section class="section container"><div class="section-heading"><div><span class="section-kicker">САМТҲОИ ТАҲСИЛ</span><h2>Ихтисосҳоро интихоб кунед</h2></div></div><div class="specialty-list">{% for specialty in department.specialties %}<a class="specialty-row" href="{% if schedule_mode %}/schedule/{{ department.slug }}/{{ specialty.slug }}{% else %}/specialty/{{ specialty.slug }}{% endif %}"><span class="specialty-num">0{{ loop.index }}</span><span class="specialty-name"><strong>{{ specialty.name }}</strong><small>{{ department.name }} · Забони таҳсил: {{ specialty.study_language or "маълумот ворид нашудааст" }}</small></span><span class="specialty-cta">{% if schedule_mode %}Дидани гурӯҳҳо{% else %}Дар бораи ихтисос{% endif %} <b>↗</b></span></a>{% else %}<p class="muted-copy">{% if schedule_mode %}Барои ин кафедра ихтисоси ҷадвал ҳоло аз панели админ ворид нашудааст.{% else %}Дар ин кафедра ҳоло ихтисос сабт нашудааст.{% endif %}</p>{% endfor %}</div><a class="back-link" href="{% if schedule_mode %}/schedule{% else %}/specialties{% endif %}">← Бозгашт ба кафедраҳо</a></section>
+
+{% elif page == 'specialty.html' %}
+<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><a href="{% if schedule_mode %}/schedule{% else %}/specialties{% endif %}">Кафедраҳо</a><span>/</span><a href="{% if schedule_mode %}/schedule/{{ department.slug }}{% else %}/specialties/{{ department.slug }}{% endif %}">{{ department.name }}</a><span>/</span><span>{{ specialty.name }}</span></div><span class="section-kicker">ИХТИСОС</span><h1>{{ specialty.name }}</h1><p>{{ department.name }} · Забони таҳсил: {{ specialty.study_language or "маълумот ворид нашудааст" }}</p></div></section>
+<section class="section container"><div class="section-heading"><div><span class="section-kicker">{% if schedule_mode %}ҶАДВАЛИ ДАРСҲО{% else %}ТАҲСИЛ ВА РУШД{% endif %}</span><h2>{% if schedule_mode %}Гурӯҳи таҳсилро интихоб кунед{% else %}Маълумоти ихтисос{% endif %}</h2></div></div>
+{% if schedule_mode %}
+<div class="group-grid">{% for group in groups %}<a class="group-card" href="/schedule/{{ department.slug }}/{{ specialty.slug }}/{{ group }}"><span class="group-mark">{% if group == "all" %}1{% else %}{{ group }}{% endif %}</span><div><small>{% if group == "all" %}ГУРӮҲ{% else %}ГУРӮҲИ{% endif %}</small><h3>{% if group == "all" %}Як гурӯҳ{% else %}Гурӯҳи {{ group }}{% endif %}</h3><p>Ҷадвали ҳафтаина · {{ specialty.study_language }}</p></div><b>↗</b></a>{% endfor %}</div>
+{% else %}
+<div class="info-panel"><div class="feature-icon icon-purple">✦</div><div><h3>Донишро ба имконият табдил диҳед</h3><p>Дар ин самт донишҷӯён донишҳои назариявӣ ва малакаҳои амалиро барои рушди касбӣ меомӯзанд. Забони таҳсил: {{ specialty.study_language or "маълумот ворид нашудааст" }}.{% if specialty.groups %} Шумораи гурӯҳҳои таҳсил: {{ specialty.groups }}.{% endif %} Маълумоти қабул ва шартнома дар зер оварда шудааст.</p></div></div>
+<div class="admission-code"><span class="section-kicker">РАМЗИ ИХТИСОС</span><strong>{{ specialty.code or "Рамзи расмӣ ворид нашудааст" }}</strong></div>
+<div class="section-heading admission-heading"><div><span class="section-kicker">ШАКЛИ ТАҲСИЛ</span><h2>Қабул ва шартнома</h2></div><span class="muted-count">Рӯзона</span></div>
+<div class="admission-grid">{% for form in specialty.forms %}<article class="admission-card"><div class="admission-card-head"><span class="admission-form-icon">{% if form.name == "Рӯзона" %}◷{% else %}◴{% endif %}</span><div><span class="section-kicker">ШАКЛИ ТАҲСИЛ</span><h3>{{ form.name }}</h3></div></div><div class="admission-counts"><div><span>Ҷойҳои ройгон</span><strong>{% if form.free_seats is not none %}{{ form.free_seats }}{% else %}Ворид нашудааст{% endif %}</strong></div><div><span>Ҷойҳои пулакӣ</span><strong>{% if form.paid_seats is not none %}{{ form.paid_seats }}{% else %}Ворид нашудааст{% endif %}</strong></div></div><div class="contract-price"><span>Шартнома дар як сол</span><strong>{% if form.contract_fee_tjs is not none %}{{ "{:,.0f}".format(form.contract_fee_tjs) }} сомонӣ{% else %}Ворид нашудааст{% endif %}</strong></div></article>{% endfor %}</div>
+{% endif %}
+<a class="back-link" href="{% if schedule_mode %}/schedule/{{ department.slug }}{% else %}/specialties/{{ department.slug }}{% endif %}">← Бозгашт</a></section>
+
+{% elif page == 'weeks.html' %}
+<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><a href="/schedule">Ҷадвал</a><span>/</span><span>{{ specialty.name }} · {{ group_label }}</span></div><span class="section-kicker">ҶАДВАЛИ ДАРСҲО</span><h1>{{ group_label }}</h1><p>{{ specialty.name }} · {{ department.name }} · Забони таҳсил: {{ specialty.study_language }}</p></div></section>
+<section class="section container"><div class="section-heading"><div><span class="section-kicker">НАВЪИ ҲАФТА</span><h2>Ҳафтаи дарсҳоро интихоб кунед</h2></div></div><div class="week-grid">{% for key, label in weeks.items() %}<a class="week-card" href="/schedule/{{ department.slug }}/{{ specialty.slug }}/{{ group_name }}/{{ key }}"><span class="week-symbol">{% if key == 'odd' %}01{% else %}02{% endif %}</span><div><small>ҶАДВАЛИ АЛОҲИДА</small><h2>{{ label }}</h2><p>Фан, вақт, аудитория ва омӯзгор</p></div><b>↗</b></a>{% endfor %}</div><a class="back-link" href="/schedule/{{ department.slug }}/{{ specialty.slug }}">← Бозгашт ба ихтисос</a></section>
+{% endif %}
+</main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><img class="brand-mark" src="{{ url_for('static', path='/img/донишгох.jpg') }}" alt="Нишони донишгоҳ"><div><strong>Факултети соҳибкорӣ ва менеҷменти байналмилалӣ</strong><p data-i18n="footer_note">Омӯзиш. Рушд. Имкониятҳои нав.</p></div></div>
+      <div><h3 data-i18n="contact">Тамос</h3><address>Ҷумҳурии Тоҷикистон, 734055,<br>ш. Душанбе, х. Борбад, 48/5</address></div>
+      <div><h3 data-i18n="contact_details">Маълумоти тамос</h3><a href="tel:+992372348802">+992(37) 234-88-02</a><a href="tel:+992372348824">+992(37) 234-88-24</a><a href="mailto:rectorate@iutet.tj">rectorate@iutet.tj</a><a href="mailto:info@iutet.tj">info@iutet.tj</a><a href="https://www.iutet.tj">www.iutet.tj</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> <span data-i18n="rights">Ҳамаи ҳуқуқҳо ҳифз шудаанд</span></span><a href="https://www.iutet.tj">iutet.tj</a></div>
+  </footer>
+</body>
+</html>

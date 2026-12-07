@@ -1,6 +1,0 @@
-{% extends "base.html" %}
-{% block title %}Гурӯҳи {{ group_name }} · Ҷадвал{% endblock %}
-{% block content %}
-<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><a href="/schedule">Ҷадвал</a><span>/</span><span>{{ specialty.name }} · {{ group_label }}</span></div><span class="section-kicker">ҶАДВАЛИ ДАРСҲО</span><h1>{{ group_label }}</h1><p>{{ specialty.name }} · {{ department.name }} · Забони таҳсил: {{ specialty.study_language }}</p></div></section>
-<section class="section container"><div class="section-heading"><div><span class="section-kicker">НАВЪИ ҲАФТА</span><h2>Ҳафтаи дарсҳоро интихоб кунед</h2></div></div><div class="week-grid">{% for key, label in weeks.items() %}<a class="week-card" href="/schedule/{{ department.slug }}/{{ specialty.slug }}/{{ group_name }}/{{ key }}"><span class="week-symbol">{% if key == 'odd' %}01{% else %}02{% endif %}</span><div><small>ҶАДВАЛИ АЛОҲИДА</small><h2>{{ label }}</h2><p>Фан, вақт, аудитория ва омӯзгор</p></div><b>↗</b></a>{% endfor %}</div><a class="back-link" href="/schedule/{{ department.slug }}/{{ specialty.slug }}">← Бозгашт ба ихтисос</a></section>
-{% endblock %}

@@ -11,12 +11,11 @@ from ..config import DAYS, WEEK_LABELS
 from ..database import connect_db
 from ..faculty_data import DEPARTMENTS
 from ..services import (
-    cleanup_image,
     find_department,
     get_post,
     render,
     require_admin,
-    save_image,
+    save_post_image,
     validate_post,
     validate_schedule,
     validate_schedule_values,
@@ -92,7 +91,13 @@ def admin_dashboard(request: Request):
             ORDER BY r.id DESC
             """
         ).fetchall()
-        posts = db.execute("SELECT * FROM posts ORDER BY id DESC").fetchall()
+        posts = db.execute(
+            """
+            SELECT *, CASE WHEN image_data IS NOT NULL
+                THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
+            FROM posts ORDER BY id DESC
+            """
+        ).fetchall()
     return render(
         request,
         "admin.html",
@@ -226,11 +231,20 @@ async def create_post(
 ):
     require_admin(request)
     validate_post(category, title, body)
-    image_url = await save_image(image)
+    image_result = await save_post_image(image)
     with connect_db() as db:
         db.execute(
-            "INSERT INTO posts (category, title, body, image) VALUES (?, ?, ?, ?)",
-            (category, title, body, image_url),
+            """
+            INSERT INTO posts (category, title, body, image_data, image_type)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (
+                category,
+                title,
+                body,
+                image_result[0] if image_result else None,
+                image_result[1] if image_result else None,
+            ),
         )
     return RedirectResponse("/admin#posts", status_code=303)
 
@@ -246,23 +260,36 @@ async def update_post(
 ):
     require_admin(request)
     validate_post(category, title, body)
-    old_post = get_post(post_id)
-    image_url = await save_image(image) or old_post["image"]
+    image_result = await save_post_image(image)
     with connect_db() as db:
-        db.execute(
-            "UPDATE posts SET category=?, title=?, body=?, image=? WHERE id=?",
-            (category, title, body, image_url, post_id),
-        )
-    if image_url != old_post["image"]:
-        cleanup_image(old_post["image"])
+        if image_result:
+            db.execute(
+                """
+                UPDATE posts
+                SET category=?, title=?, body=?,
+                    image_data=?, image_type=?
+                WHERE id=?
+                """,
+                (
+                    category,
+                    title,
+                    body,
+                    image_result[0],
+                    image_result[1],
+                    post_id,
+                ),
+            )
+        else:
+            db.execute(
+                "UPDATE posts SET category=?, title=?, body=? WHERE id=?",
+                (category, title, body, post_id),
+            )
     return RedirectResponse("/admin#posts", status_code=303)
 
 
 @router.post("/admin/posts/{post_id}/delete")
 def delete_post(request: Request, post_id: int):
     require_admin(request)
-    post = get_post(post_id)
     with connect_db() as db:
         db.execute("DELETE FROM posts WHERE id = ?", (post_id,))
-    cleanup_image(post["image"])
     return RedirectResponse("/admin#posts", status_code=303)
