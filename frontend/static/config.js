@@ -1,2 +1,2 @@
 // Netlify proxies backend requests, so the browser uses one origin.
-window.BACKEND_URL = "";
+window.BACKEND_URL = "https://feim.netlify.app";
