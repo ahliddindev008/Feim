@@ -4,5 +4,5 @@ __pycache__/
 .env
 site.db
 *.db
-static/uploads/*
-!static/uploads/.gitkeep
+frontend/static/uploads/*
+!frontend/static/uploads/.gitkeep
