@@ -1,2 +1,2 @@
-// Use same-origin Netlify proxies for combined hosting.
-window.BACKEND_URL = "https://feim-l041.onrender.com/";
+// Netlify proxies backend requests on the same origin.
+window.BACKEND_URL = "";

@@ -1,4 +1,6 @@
-const BACKEND_URL = (window.BACKEND_URL || "").replace(/\/$/, "");
+// Keep navigation, forms, images and API requests on the Netlify origin.
+// Netlify redirects proxy them to the backend without exposing Render URLs.
+const BACKEND_URL = "";
 
 if (BACKEND_URL) {
   document.querySelectorAll('a[href^="/"], form[action^="/"], img[src^="/"]').forEach((element) => {

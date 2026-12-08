@@ -8,12 +8,6 @@
   force = true
 
 [[redirects]]
-  from = "/static/*"
-  to = "https://feim-l041.onrender.com/static/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
   from = "/*"
   to = "https://feim-l041.onrender.com/:splat"
   status = 200
@@ -29,5 +23,10 @@
 
 [[headers]]
   for = "/static/style.css"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/static/{config,script}.js"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
