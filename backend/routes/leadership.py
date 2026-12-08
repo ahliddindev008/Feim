@@ -112,6 +112,11 @@ def leadership(request: Request):
     return render(request, "leadership.html", people=LEADERSHIP)
 
 
+@router.get("/api/leadership")
+def leadership_api():
+    return {"people": LEADERSHIP}
+
+
 @router.get("/leadership/{person_id}")
 def leadership_detail(request: Request, person_id: str):
     person = next((item for item in LEADERSHIP if item["id"] == person_id), None)

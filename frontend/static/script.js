@@ -10,6 +10,31 @@ if (BACKEND_URL) {
   });
 }
 
+window.apiGet = async function apiGet(path) {
+  const response = await fetch(`${BACKEND_URL}${path}`, {
+    credentials: "include",
+    headers: { Accept: "application/json" },
+  });
+  if (!response.ok) {
+    throw new Error(`Backend request failed: ${response.status}`);
+  }
+  return response.json();
+};
+
+window.apiSubmit = async function apiSubmit(path, formData) {
+  const response = await fetch(`${BACKEND_URL}${path}`, {
+    method: "POST",
+    body: formData,
+    credentials: "include",
+    headers: { Accept: "application/json" },
+  });
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    throw new Error(body.detail || `Backend request failed: ${response.status}`);
+  }
+  return response.redirected ? null : response.json().catch(() => null);
+};
+
 const translations = {
   tg: {
     university: "Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон", home: "Асосӣ",

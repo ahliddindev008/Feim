@@ -13,6 +13,13 @@ COOKIE_SECURE = os.getenv("COOKIE_SECURE", "false").strip().lower() == "true"
 SESSION_SECRET = os.getenv("SESSION_SECRET", "").strip()
 ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "").strip()
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "").strip()
+FRONTEND_ORIGIN = "https://feim.netlify.app"
+BACKEND_ORIGIN = "https://feim-l041.onrender.com"
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", FRONTEND_ORIGIN).split(",")
+    if origin.strip()
+]
 
 WEAK_SECRETS = {
     "",

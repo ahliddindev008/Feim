@@ -9,6 +9,32 @@ from ..services import find_department, get_schedule_specialty, render
 router = APIRouter()
 
 
+@router.get("/api/schedule")
+def schedule_api():
+    with connect_db() as db:
+        counts = {
+            row["department_slug"]: row["specialty_count"]
+            for row in db.execute(
+                """
+                SELECT department_slug, COUNT(*) AS specialty_count
+                FROM schedule_specialties
+                GROUP BY department_slug
+                """
+            ).fetchall()
+        }
+        specialties = db.execute(
+            "SELECT * FROM schedule_specialties ORDER BY department_slug, name"
+        ).fetchall()
+    departments = [
+        {
+            **department,
+            "specialty_count": counts.get(department["slug"], 0),
+        }
+        for department in DEPARTMENTS
+    ]
+    return {"departments": departments, "specialties": specialties}
+
+
 @router.get("/schedule")
 def schedule_departments(request: Request):
     with connect_db() as db:

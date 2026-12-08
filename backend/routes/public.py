@@ -34,3 +34,27 @@ def home(request: Request):
         announcements=announcements,
         faculty=FACULTY_INFO,
     )
+
+
+@router.get("/api/home")
+def home_api():
+    with connect_db() as db:
+        news = db.execute(
+            """
+            SELECT id, category, title, body, created_at,
+                CASE WHEN image_data IS NOT NULL
+                    THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
+            FROM posts WHERE category = 'news'
+            ORDER BY id DESC LIMIT 3
+            """
+        ).fetchall()
+        announcements = db.execute(
+            """
+            SELECT id, category, title, body, created_at,
+                CASE WHEN image_data IS NOT NULL
+                    THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
+            FROM posts WHERE category = 'announcements'
+            ORDER BY id DESC LIMIT 3
+            """
+        ).fetchall()
+    return {"faculty": FACULTY_INFO, "news": news, "announcements": announcements}

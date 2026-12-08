@@ -43,3 +43,42 @@ DATABASE_URL=postgresql://username:password@ep-example.region.aws.neon.tech/neon
 - `backend/routes/` — route-ҳои саҳифаи асосӣ, роҳбарият, ихтисосҳо, ҷадвал, хабарҳо ва панели админ.
 - `frontend/templates/index.html` — ҳамаи HTML-шаблонҳои сомона.
 - `frontend/static/` — CSS, JavaScript, тасвирҳо ва боргириҳо.
+
+## Пайвастшавии frontend ва backend
+
+Ин лоиҳа дар доменҳои зерин танзим шудааст:
+
+- Frontend: `https://feim.netlify.app`
+- Backend: `https://feim-l041.onrender.com`
+
+Netlify proxy-и backend-ро истифода мекунад, бинобар ин браузер танҳо бо домени
+`https://feim.netlify.app` кор мекунад. Маълумоти дар `[netlify.toml]` бударо ҳангоми
+нашр истифода баред. Бозгашти root ва route-ҳои JSON/саҳифа ба Render интиқол
+дода мешаванд; file-ҳои static аз папкаи frontend локалӣ кор мекунанд.
+
+Фронтенд бо FastAPI тавассути саҳифаҳои Jinja2 ва JSON API кор мекунад:
+
+- Саҳифаҳои HTML: `/`, `/leadership`, `/specialties`, `/schedule`, `/news`, `/announcements`
+- Маълумоти JSON: `/api/home`, `/api/leadership`, `/api/specialties`, `/api/schedule`, `/api/posts`
+- Филтр кардани хабарҳо: `/api/posts?category=news` ё `/api/posts?category=announcements`
+- Маълумоти як мавод: `/api/posts/{post_id}`
+
+Барои ҷойгиршавии якҷоя `frontend/static/config.js`-ро ҳамин ҳолат нигоҳ доред:
+
+```js
+window.BACKEND_URL = "";
+```
+
+Дар Render Environment Variables-и зеринро пур кунед:
+
+```env
+ENVIRONMENT=production
+DATABASE_URL=postgresql://...
+SESSION_SECRET=коди_тасодуфии_ҳадди_ақалл_32_аломат
+ADMIN_USERNAME=номи_админ
+ADMIN_PASSWORD=рамзи_қавӣ
+COOKIE_SECURE=true
+CORS_ORIGINS=https://feim.netlify.app
+```
+
+`script.js` функсияҳои `window.apiGet(path)` ва `window.apiSubmit(path, formData)`-ро барои дархостҳои frontend ба backend таъмин мекунад. Маълумоти cookie/session бо `credentials: "include"` фиристода мешавад.

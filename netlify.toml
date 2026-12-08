@@ -1,0 +1,94 @@
+[build]
+  publish = "frontend"
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://feim-l041.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/news"
+  to = "https://feim-l041.onrender.com/news"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/announcements"
+  to = "https://feim-l041.onrender.com/announcements"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/leadership"
+  to = "https://feim-l041.onrender.com/leadership"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/leadership/*"
+  to = "https://feim-l041.onrender.com/leadership/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/specialties"
+  to = "https://feim-l041.onrender.com/specialties"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/specialties/*"
+  to = "https://feim-l041.onrender.com/specialties/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/specialty/*"
+  to = "https://feim-l041.onrender.com/specialty/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/schedule"
+  to = "https://feim-l041.onrender.com/schedule"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/schedule/*"
+  to = "https://feim-l041.onrender.com/schedule/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/admin"
+  to = "https://feim-l041.onrender.com/admin"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/admin/*"
+  to = "https://feim-l041.onrender.com/admin/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/posts/*"
+  to = "https://feim-l041.onrender.com/posts/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/"
+  to = "https://feim-l041.onrender.com/"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
