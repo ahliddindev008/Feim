@@ -78,7 +78,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 
 
 app.add_middleware(SecurityHeadersMiddleware)
-app.mount("/static", StaticFiles(directory=FRONTEND_ROOT / "static"), name="static")
+app.mount("/static", StaticFiles(directory=FRONTEND_ROOT), name="static")
 
 init_db()
 

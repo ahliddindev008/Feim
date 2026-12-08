@@ -9,7 +9,7 @@ from .database import connect_db
 from .faculty_data import DEPARTMENTS
 
 
-templates = Jinja2Templates(directory=FRONTEND_ROOT / "templates")
+templates = Jinja2Templates(directory=FRONTEND_ROOT)
 
 
 def render(request: Request, page: str, **context):

@@ -4,8 +4,6 @@ __pycache__/
 .env
 site.db
 *.db
-frontend/static/uploads/*
-!frontend/static/uploads/.gitkeep
 node_modules/
 dist/
 coverage/

@@ -41,8 +41,9 @@ DATABASE_URL=postgresql://username:password@ep-example.region.aws.neon.tech/neon
 - `backend/database.py` — пайвастшавӣ ба PostgreSQL/Neon ва сохтани ҷадвалҳо.
 - `backend/services.py` — функсияҳои умумии санҷиш, паймоиш ва кор бо тасвирҳо.
 - `backend/routes/` — route-ҳои саҳифаи асосӣ, роҳбарият, ихтисосҳо, ҷадвал, хабарҳо ва панели админ.
-- `frontend/templates/index.html` — ҳамаи HTML-шаблонҳои сомона.
-- `frontend/static/` — CSS, JavaScript, тасвирҳо ва боргириҳо.
+- `frontend/index.html` — HTML-шаблони сомона.
+- `frontend/style.css`, `frontend/script.js`, `frontend/config.js` — static-файлҳо.
+- `frontend/images/` — тасвирҳои сомона.
 
 ## Пайвастшавии frontend ва backend
 
@@ -52,9 +53,8 @@ DATABASE_URL=postgresql://username:password@ep-example.region.aws.neon.tech/neon
 - Backend: `https://feim-l041.onrender.com`
 
 Netlify proxy-и backend-ро истифода мекунад, бинобар ин браузер танҳо бо домени
-`https://feim.netlify.app` кор мекунад. Маълумоти дар `[netlify.toml]` бударо ҳангоми
-нашр истифода баред. Бозгашти root ва route-ҳои JSON/саҳифа ба Render интиқол
-дода мешаванд; file-ҳои static аз папкаи frontend локалӣ кор мекунанд.
+`https://feim.netlify.app` кор мекунад. `[netlify.toml]` ҳамаи route-ҳоро ба Render
+интиқол медиҳад: `/api/*`, `/static/*` ва ҳама route-и дигар.
 
 Фронтенд бо FastAPI тавассути саҳифаҳои Jinja2 ва JSON API кор мекунад:
 
@@ -63,7 +63,7 @@ Netlify proxy-и backend-ро истифода мекунад, бинобар и
 - Филтр кардани хабарҳо: `/api/posts?category=news` ё `/api/posts?category=announcements`
 - Маълумоти як мавод: `/api/posts/{post_id}`
 
-Барои ҷойгиршавии якҷоя `frontend/static/config.js`-ро ҳамин ҳолат нигоҳ доред:
+Барои ҷойгиршавии якҷоя `frontend/config.js`-ро ҳамин ҳолат нигоҳ доред:
 
 ```js
 window.BACKEND_URL = "";
