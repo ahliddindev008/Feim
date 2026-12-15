@@ -96,11 +96,19 @@ async function loadHomeNews() {
       date.textContent = post.created_at || "";
       const title = document.createElement("h3");
       title.textContent = post.title;
+      if (post.summary) {
+        const summary = document.createElement("p");
+        summary.className = "post-summary";
+        summary.textContent = post.summary;
+        copy.append(date, title, summary);
+      } else {
+        copy.append(date, title);
+      }
       const readMore = document.createElement("span");
       readMore.className = "read-more";
       readMore.dataset.i18n = "read_more";
       readMore.textContent = "Муфассал →";
-      copy.append(date, title, readMore);
+      copy.append(readMore);
       card.append(copy);
       grid.append(card);
     });
@@ -128,6 +136,9 @@ const translations = {
   tg: {
     university: "Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон", home: "Асосӣ",
     leadership: "Роҳбарият", specialties: "Ихтисосҳо", schedule: "Ҷадвали дарсҳо",
+    exams: "Ҷадвали имтиҳонҳо", ratings: "Ҷадвали рейтинг", articles: "Мақолаҳои илмӣ",
+    exams_text: "Аввал ихтисосро интихоб кунед, баъд ҷадвалро бинед.",
+    ratings_text: "Аввал ихтисосро интихоб кунед, баъд ҷадвалро бинед.",
     news: "Хабарҳо", announcements: "Эълонҳо", login: "Воридшавӣ",
     footer_note: "Омӯзиш. Рушд. Имкониятҳои нав.", contact: "Тамос",
     contact_details: "Маълумоти тамос", rights: "Ҳамаи ҳуқуқҳо ҳифз шудаанд",
@@ -141,6 +152,7 @@ const translations = {
     leadership_text: "Бо дастаи роҳбарии факултет шинос шавед.",
     specialties_text: "Самти таҳсил ва шавқи худро пайдо кунед.",
     schedule_text: "Ҷадвали ҳафтаи тоқ ва ҷуфтро бинед.",
+    articles_text: "Мақолаҳои омӯзгорони факултетро хонед.",
     announcements_text: "Огоҳӣ ва хабарҳои муҳимро пайгирӣ кунед.",
     latest_news: "НАВИГАРИҲО", all_news: "Ҳамаи хабарҳо", read_more: "Муфассал →",
     no_news: "Ҳоло хабар нашр нашудааст.", important: "МУҲИМ",
@@ -151,7 +163,10 @@ const translations = {
   ru: {
     university: "Международный университет туризма и предпринимательства Таджикистана",
     home: "Главная", leadership: "Руководство", specialties: "Специальности",
-    schedule: "Расписание", news: "Новости", announcements: "Объявления", login: "Войти",
+    schedule: "Расписание", exams: "Расписание экзаменов", ratings: "Расписание рейтинга", articles: "Научные статьи",
+    exams_text: "Сначала выберите специальность, затем откройте расписание.",
+    ratings_text: "Сначала выберите специальность, затем откройте расписание рейтинга.",
+    news: "Новости", announcements: "Объявления", login: "Войти",
     footer_note: "Образование. Развитие. Новые возможности.", contact: "Контакты",
     contact_details: "Контактная информация", rights: "Все права защищены",
     hero_tag: "Международный университет туризма и предпринимательства Таджикистана",
@@ -164,6 +179,7 @@ const translations = {
     leadership_text: "Познакомьтесь с руководством факультета.",
     specialties_text: "Найдите направление обучения по интересам.",
     schedule_text: "Смотрите расписание четной и нечетной недели.",
+    articles_text: "Читайте научные статьи преподавателей факультета.",
     announcements_text: "Следите за важными объявлениями.",
     latest_news: "НОВОСТИ", all_news: "Все новости", read_more: "Подробнее →",
     no_news: "Новостей пока нет.", important: "ВАЖНО",
@@ -174,7 +190,10 @@ const translations = {
   en: {
     university: "International University of Tourism and Entrepreneurship of Tajikistan",
     home: "Home", leadership: "Leadership", specialties: "Specialties",
-    schedule: "Class schedule", news: "News", announcements: "Announcements", login: "Admin sign in",
+    schedule: "Class schedule", exams: "Exam schedule", ratings: "Rating schedule", articles: "Scientific articles",
+    exams_text: "Choose a specialty first, then open its schedule.",
+    ratings_text: "Choose a specialty first, then open its rating schedule.",
+    news: "News", announcements: "Announcements", login: "Admin sign in",
     footer_note: "Learn. Grow. Find new opportunities.", contact: "Contact",
     contact_details: "Contact details", rights: "All rights reserved",
     hero_tag: "International University of Tourism and Entrepreneurship of Tajikistan",
@@ -187,6 +206,7 @@ const translations = {
     leadership_text: "Meet the faculty leadership team.",
     specialties_text: "Find a study path that matches your interests.",
     schedule_text: "View odd and even week schedules.",
+    articles_text: "Read scientific articles by faculty teachers.",
     announcements_text: "Keep up with important notices.",
     latest_news: "LATEST UPDATES", all_news: "All news", read_more: "Read more →",
     no_news: "No news has been published yet.", important: "IMPORTANT",

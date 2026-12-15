@@ -97,6 +97,28 @@ def admin_dashboard(request: Request):
             FROM posts ORDER BY id DESC
             """
         ).fetchall()
+        exam_schedules = db.execute(
+            """
+            SELECT * FROM exam_rating_schedules
+            WHERE schedule_type = 'exam'
+            ORDER BY exam_date, start_time, id
+            """
+        ).fetchall()
+        rating_schedules = db.execute(
+            """
+            SELECT * FROM exam_rating_schedules
+            WHERE schedule_type = 'rating'
+            ORDER BY exam_date, start_time, id
+            """
+        ).fetchall()
+        teachers = db.execute(
+            """
+            SELECT id, full_name, username, is_active,
+                   profile_image_data IS NOT NULL AS has_image
+            FROM teacher_accounts
+            ORDER BY full_name, id
+            """
+        ).fetchall()
     return render(
         request,
         "admin.html",
@@ -104,6 +126,9 @@ def admin_dashboard(request: Request):
         schedule_rows=schedule_rows,
         schedule_specialties=schedule_specialties,
         posts=posts,
+        exam_schedules=exam_schedules,
+        rating_schedules=rating_schedules,
+        teachers=teachers,
         days=DAYS,
         week_labels=WEEK_LABELS,
     )
@@ -226,20 +251,24 @@ async def create_post(
     category: Annotated[str, Form()],
     title: Annotated[str, Form()],
     body: Annotated[str, Form()],
+    summary: Annotated[str, Form()] = "",
     image: Annotated[UploadFile | None, File()] = None,
 ):
     require_admin(request)
     validate_post(category, title, body)
+    if len(summary.strip()) > 500:
+        raise HTTPException(status_code=400, detail="Хулоса набояд аз 500 аломат зиёд бошад")
     image_result = await save_post_image(image)
     with connect_db() as db:
         db.execute(
             """
-            INSERT INTO posts (category, title, body, image_data, image_type)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO posts (category, title, summary, body, image_data, image_type)
+            VALUES (?, ?, ?, ?, ?, ?)
             """,
             (
                 category,
                 title,
+                summary.strip(),
                 body,
                 image_result[0] if image_result else None,
                 image_result[1] if image_result else None,
@@ -255,23 +284,27 @@ async def update_post(
     category: Annotated[str, Form()],
     title: Annotated[str, Form()],
     body: Annotated[str, Form()],
+    summary: Annotated[str, Form()] = "",
     image: Annotated[UploadFile | None, File()] = None,
 ):
     require_admin(request)
     validate_post(category, title, body)
+    if len(summary.strip()) > 500:
+        raise HTTPException(status_code=400, detail="Хулоса набояд аз 500 аломат зиёд бошад")
     image_result = await save_post_image(image)
     with connect_db() as db:
         if image_result:
             db.execute(
                 """
                 UPDATE posts
-                SET category=?, title=?, body=?,
+                SET category=?, title=?, summary=?, body=?,
                     image_data=?, image_type=?
                 WHERE id=?
                 """,
                 (
                     category,
                     title,
+                    summary.strip(),
                     body,
                     image_result[0],
                     image_result[1],
@@ -280,8 +313,8 @@ async def update_post(
             )
         else:
             db.execute(
-                "UPDATE posts SET category=?, title=?, body=? WHERE id=?",
-                (category, title, body, post_id),
+                "UPDATE posts SET category=?, title=?, summary=?, body=? WHERE id=?",
+                (category, title, summary.strip(), body, post_id),
             )
     return RedirectResponse("/admin#posts", status_code=303)
 

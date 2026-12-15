@@ -10,11 +10,14 @@ from starlette.middleware.sessions import SessionMiddleware
 from .config import COOKIE_SECURE, CORS_ORIGINS, ENVIRONMENT, FRONTEND_ROOT, SESSION_SECRET
 from .database import init_db
 from .routes.admin import router as admin_router
+from .routes.admin_teachers import router as admin_teachers_router
+from .routes.exam_schedules import router as exam_schedules_router
 from .routes.leadership import router as leadership_router
 from .routes.posts import router as posts_router
 from .routes.public import router as public_router
 from .routes.schedule import router as schedule_router
 from .routes.specialties import router as specialties_router
+from .routes.teachers import router as teachers_router
 
 
 app = FastAPI(title="Факултети соҳибкорӣ ва менеҷменти байналмилалӣ")
@@ -83,6 +86,9 @@ app.mount("/static", StaticFiles(directory=FRONTEND_ROOT), name="static")
 init_db()
 
 app.include_router(public_router)
+app.include_router(teachers_router)
+app.include_router(admin_teachers_router)
+app.include_router(exam_schedules_router)
 app.include_router(leadership_router)
 app.include_router(specialties_router)
 app.include_router(schedule_router)

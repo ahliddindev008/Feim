@@ -15,7 +15,7 @@ def home(request: Request):
             """
             SELECT *, CASE WHEN image_data IS NOT NULL
                 THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
-            FROM posts WHERE category = 'news'
+            FROM posts WHERE category = 'news' AND author_id IS NULL
             ORDER BY id DESC LIMIT 3
             """
         ).fetchall()
@@ -23,7 +23,7 @@ def home(request: Request):
             """
             SELECT *, CASE WHEN image_data IS NOT NULL
                 THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
-            FROM posts WHERE category = 'announcements'
+            FROM posts WHERE category = 'announcements' AND author_id IS NULL
             ORDER BY id DESC LIMIT 3
             """
         ).fetchall()
@@ -41,19 +41,19 @@ def home_api():
     with connect_db() as db:
         news = db.execute(
             """
-            SELECT id, category, title, body, created_at,
+            SELECT id, category, title, summary, body, created_at,
                 CASE WHEN image_data IS NOT NULL
                     THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
-            FROM posts WHERE category = 'news'
+            FROM posts WHERE category = 'news' AND author_id IS NULL
             ORDER BY id DESC LIMIT 3
             """
         ).fetchall()
         announcements = db.execute(
             """
-            SELECT id, category, title, body, created_at,
+            SELECT id, category, title, summary, body, created_at,
                 CASE WHEN image_data IS NOT NULL
                     THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
-            FROM posts WHERE category = 'announcements'
+            FROM posts WHERE category = 'announcements' AND author_id IS NULL
             ORDER BY id DESC LIMIT 3
             """
         ).fetchall()

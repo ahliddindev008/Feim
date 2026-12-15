@@ -68,8 +68,38 @@
   force = true
 
 [[redirects]]
+  from = "/articles"
+  to = "https://feim-l041.onrender.com/articles"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/announcements"
   to = "https://feim-l041.onrender.com/announcements"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/exams"
+  to = "https://feim-l041.onrender.com/exams"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/exams/*"
+  to = "https://feim-l041.onrender.com/exams/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/ratings"
+  to = "https://feim-l041.onrender.com/ratings"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/ratings/*"
+  to = "https://feim-l041.onrender.com/ratings/:splat"
   status = 200
   force = true
 
@@ -88,6 +118,12 @@
 [[redirects]]
   from = "/admin/*"
   to = "https://feim-l041.onrender.com/admin/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/teachers/*"
+  to = "https://feim-l041.onrender.com/teachers/:splat"
   status = 200
   force = true
 

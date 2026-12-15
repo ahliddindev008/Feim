@@ -13,12 +13,45 @@ def news_page(request: Request):
     with connect_db() as db:
         posts = db.execute(
             """
-            SELECT *, CASE WHEN image_data IS NOT NULL
-                THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
-            FROM posts WHERE category = 'news' ORDER BY id DESC
+            SELECT p.*,
+                CASE WHEN p.image_data IS NOT NULL
+                    THEN '/posts/' || p.id || '/image' ELSE NULL END AS image_url,
+                t.full_name AS author_name,
+                CASE WHEN t.profile_image_data IS NOT NULL
+                    THEN '/teachers/' || t.id || '/image' ELSE NULL END AS author_image_url
+            FROM posts p
+            LEFT JOIN teacher_accounts t ON t.id = p.author_id
+            WHERE p.category = 'news' AND p.author_id IS NULL
+            ORDER BY p.id DESC
             """
         ).fetchall()
     return render(request, "posts.html", posts=posts, page_title="Хабарҳо", category="news")
+
+
+@router.get("/articles")
+def scientific_articles_page(request: Request):
+    with connect_db() as db:
+        posts = db.execute(
+            """
+            SELECT p.*,
+                CASE WHEN p.image_data IS NOT NULL
+                    THEN '/posts/' || p.id || '/image' ELSE NULL END AS image_url,
+                t.full_name AS author_name,
+                CASE WHEN t.profile_image_data IS NOT NULL
+                    THEN '/teachers/' || t.id || '/image' ELSE NULL END AS author_image_url
+            FROM posts p
+            JOIN teacher_accounts t ON t.id = p.author_id
+            WHERE p.author_id IS NOT NULL
+            ORDER BY p.id DESC
+            """
+        ).fetchall()
+    return render(
+        request,
+        "posts.html",
+        posts=posts,
+        page_title="Мақолаҳои илмӣ",
+        category="articles",
+    )
 
 
 @router.get("/announcements")
@@ -26,9 +59,16 @@ def announcements_page(request: Request):
     with connect_db() as db:
         posts = db.execute(
             """
-            SELECT *, CASE WHEN image_data IS NOT NULL
-                THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
-            FROM posts WHERE category = 'announcements' ORDER BY id DESC
+            SELECT p.*,
+                CASE WHEN p.image_data IS NOT NULL
+                    THEN '/posts/' || p.id || '/image' ELSE NULL END AS image_url,
+                t.full_name AS author_name,
+                CASE WHEN t.profile_image_data IS NOT NULL
+                    THEN '/teachers/' || t.id || '/image' ELSE NULL END AS author_image_url
+            FROM posts p
+            LEFT JOIN teacher_accounts t ON t.id = p.author_id
+            WHERE p.category = 'announcements' AND p.author_id IS NULL
+            ORDER BY p.id DESC
             """
         ).fetchall()
     return render(request, "posts.html", posts=posts, page_title="Эълонҳо", category="announcements")
@@ -47,20 +87,31 @@ def posts_api(category: str | None = None):
         if category:
             posts = db.execute(
                 """
-                SELECT id, category, title, body, created_at,
-                    CASE WHEN image_data IS NOT NULL
-                        THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
-                FROM posts WHERE category = ? ORDER BY id DESC
+                SELECT p.id, p.category, p.title, p.summary, p.body, p.created_at,
+                    CASE WHEN p.image_data IS NOT NULL
+                        THEN '/posts/' || p.id || '/image' ELSE NULL END AS image_url,
+                    t.full_name AS author_name,
+                    CASE WHEN t.profile_image_data IS NOT NULL
+                        THEN '/teachers/' || t.id || '/image' ELSE NULL END AS author_image_url
+                FROM posts p
+                LEFT JOIN teacher_accounts t ON t.id = p.author_id
+                WHERE p.category = ? AND p.author_id IS NULL
+                ORDER BY p.id DESC
                 """,
                 (category,),
             ).fetchall()
         else:
             posts = db.execute(
                 """
-                SELECT id, category, title, body, created_at,
-                    CASE WHEN image_data IS NOT NULL
-                        THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
-                FROM posts ORDER BY id DESC
+                SELECT p.id, p.category, p.title, p.summary, p.body, p.created_at,
+                    CASE WHEN p.image_data IS NOT NULL
+                        THEN '/posts/' || p.id || '/image' ELSE NULL END AS image_url,
+                    t.full_name AS author_name,
+                    CASE WHEN t.profile_image_data IS NOT NULL
+                        THEN '/teachers/' || t.id || '/image' ELSE NULL END AS author_image_url
+                FROM posts p
+                LEFT JOIN teacher_accounts t ON t.id = p.author_id
+                ORDER BY p.id DESC
                 """
             ).fetchall()
     return {"posts": posts}
@@ -71,10 +122,15 @@ def post_api(post_id: int):
     with connect_db() as db:
         post = db.execute(
             """
-            SELECT id, category, title, body, created_at,
-                CASE WHEN image_data IS NOT NULL
-                    THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
-            FROM posts WHERE id = ?
+            SELECT p.id, p.category, p.title, p.summary, p.body, p.created_at,
+                CASE WHEN p.image_data IS NOT NULL
+                    THEN '/posts/' || p.id || '/image' ELSE NULL END AS image_url,
+                t.full_name AS author_name,
+                CASE WHEN t.profile_image_data IS NOT NULL
+                    THEN '/teachers/' || t.id || '/image' ELSE NULL END AS author_image_url
+            FROM posts p
+            LEFT JOIN teacher_accounts t ON t.id = p.author_id
+            WHERE p.id = ?
             """,
             (post_id,),
         ).fetchone()

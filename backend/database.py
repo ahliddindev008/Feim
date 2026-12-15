@@ -65,6 +65,43 @@ def init_db() -> None:
         )
         db.execute(
             """
+            CREATE TABLE IF NOT EXISTS exam_rating_schedules (
+                id BIGSERIAL PRIMARY KEY,
+                schedule_type TEXT NOT NULL CHECK (schedule_type IN ('exam', 'rating')),
+                exam_date DATE NOT NULL,
+                specialty TEXT NOT NULL,
+                specialty_code TEXT NOT NULL,
+                start_time TEXT NOT NULL,
+                end_time TEXT NOT NULL,
+                location TEXT NOT NULL,
+                subject TEXT NOT NULL,
+                examiner TEXT NOT NULL,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
+        db.execute(
+            """
+            CREATE TABLE IF NOT EXISTS teacher_accounts (
+                id BIGSERIAL PRIMARY KEY,
+                full_name TEXT NOT NULL,
+                username TEXT NOT NULL,
+                password_hash TEXT NOT NULL,
+                profile_image_data BYTEA NOT NULL,
+                profile_image_type TEXT NOT NULL,
+                is_active BOOLEAN NOT NULL DEFAULT TRUE,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
+        db.execute(
+            """
+            CREATE UNIQUE INDEX IF NOT EXISTS teacher_accounts_username_lower_idx
+            ON teacher_accounts (LOWER(username))
+            """
+        )
+        db.execute(
+            """
             CREATE TABLE IF NOT EXISTS posts (
                 id BIGSERIAL PRIMARY KEY,
                 category TEXT NOT NULL CHECK (category IN ('news', 'announcements')),
@@ -78,4 +115,11 @@ def init_db() -> None:
         )
         db.execute("ALTER TABLE posts ADD COLUMN IF NOT EXISTS image_data BYTEA")
         db.execute("ALTER TABLE posts ADD COLUMN IF NOT EXISTS image_type TEXT")
+        db.execute("ALTER TABLE posts ADD COLUMN IF NOT EXISTS summary TEXT NOT NULL DEFAULT ''")
+        db.execute(
+            """
+            ALTER TABLE posts ADD COLUMN IF NOT EXISTS author_id BIGINT
+            REFERENCES teacher_accounts(id) ON DELETE SET NULL
+            """
+        )
         db.execute("ALTER TABLE posts DROP COLUMN IF EXISTS image")

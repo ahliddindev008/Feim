@@ -10,6 +10,12 @@
 /schedule/* https://feim-l041.onrender.com/schedule/:splat 200!
 /news https://feim-l041.onrender.com/news 200!
 /announcements https://feim-l041.onrender.com/announcements 200!
+/articles https://feim-l041.onrender.com/articles 200!
+/exams https://feim-l041.onrender.com/exams 200!
+/exams/* https://feim-l041.onrender.com/exams/:splat 200!
+/ratings https://feim-l041.onrender.com/ratings 200!
+/ratings/* https://feim-l041.onrender.com/ratings/:splat 200!
 /posts/* https://feim-l041.onrender.com/posts/:splat 200!
 /admin https://feim-l041.onrender.com/admin 200!
 /admin/* https://feim-l041.onrender.com/admin/:splat 200!
+/teachers/* https://feim-l041.onrender.com/teachers/:splat 200!

@@ -58,7 +58,17 @@ def require_admin(request: Request) -> None:
 
 def get_post(post_id: int):
     with connect_db() as db:
-        post = db.execute("SELECT * FROM posts WHERE id = ?", (post_id,)).fetchone()
+        post = db.execute(
+            """
+            SELECT p.*, t.full_name AS author_name,
+                   CASE WHEN t.profile_image_data IS NOT NULL
+                       THEN '/teachers/' || t.id || '/image' ELSE NULL END AS author_image_url
+            FROM posts p
+            LEFT JOIN teacher_accounts t ON t.id = p.author_id
+            WHERE p.id = ?
+            """,
+            (post_id,),
+        ).fetchone()
     if post is None:
         raise HTTPException(status_code=404, detail="Мавод ёфт нашуд")
     post["image_url"] = f"/posts/{post['id']}/image" if post.get("image_data") else None
