@@ -1,0 +1,15 @@
+/ /home.html 200!
+/api/* https://feim-l041.onrender.com/api/:splat 200!
+/static/* /:splat 200!
+/leadership https://feim-l041.onrender.com/leadership 200!
+/leadership/* https://feim-l041.onrender.com/leadership/:splat 200!
+/specialties https://feim-l041.onrender.com/specialties 200!
+/specialties/* https://feim-l041.onrender.com/specialties/:splat 200!
+/specialty/* https://feim-l041.onrender.com/specialty/:splat 200!
+/schedule https://feim-l041.onrender.com/schedule 200!
+/schedule/* https://feim-l041.onrender.com/schedule/:splat 200!
+/news https://feim-l041.onrender.com/news 200!
+/announcements https://feim-l041.onrender.com/announcements 200!
+/posts/* https://feim-l041.onrender.com/posts/:splat 200!
+/admin https://feim-l041.onrender.com/admin 200!
+/admin/* https://feim-l041.onrender.com/admin/:splat 200!
