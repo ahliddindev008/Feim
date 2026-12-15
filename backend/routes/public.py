@@ -1,0 +1,60 @@
+from fastapi import APIRouter, Request
+
+from ..database import connect_db
+from ..faculty_data import FACULTY_INFO
+from ..services import render
+
+
+router = APIRouter()
+
+
+@router.get("/")
+def home(request: Request):
+    with connect_db() as db:
+        news = db.execute(
+            """
+            SELECT *, CASE WHEN image_data IS NOT NULL
+                THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
+            FROM posts WHERE category = 'news'
+            ORDER BY id DESC LIMIT 3
+            """
+        ).fetchall()
+        announcements = db.execute(
+            """
+            SELECT *, CASE WHEN image_data IS NOT NULL
+                THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
+            FROM posts WHERE category = 'announcements'
+            ORDER BY id DESC LIMIT 3
+            """
+        ).fetchall()
+    return render(
+        request,
+        "home.html",
+        news=news,
+        announcements=announcements,
+        faculty=FACULTY_INFO,
+    )
+
+
+@router.get("/api/home")
+def home_api():
+    with connect_db() as db:
+        news = db.execute(
+            """
+            SELECT id, category, title, body, created_at,
+                CASE WHEN image_data IS NOT NULL
+                    THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
+            FROM posts WHERE category = 'news'
+            ORDER BY id DESC LIMIT 3
+            """
+        ).fetchall()
+        announcements = db.execute(
+            """
+            SELECT id, category, title, body, created_at,
+                CASE WHEN image_data IS NOT NULL
+                    THEN '/posts/' || id || '/image' ELSE NULL END AS image_url
+            FROM posts WHERE category = 'announcements'
+            ORDER BY id DESC LIMIT 3
+            """
+        ).fetchall()
+    return {"faculty": FACULTY_INFO, "news": news, "announcements": announcements}
