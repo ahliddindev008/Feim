@@ -400,6 +400,21 @@ function showPageError() {
   appMain.setAttribute("aria-busy", "false");
 }
 
+function preparePageMain(pageMain) {
+  pageMain.querySelectorAll('img[src^="/posts/"], img[src^="/teachers/"]').forEach((image) => {
+    image.src = backendUrl(image.getAttribute("src"));
+  });
+  pageMain.querySelectorAll('form[method="post"][action^="/"]').forEach((form) => {
+    const action = new URL(form.action, window.location.origin);
+    if (action.origin !== window.location.origin) return;
+    let pathname = action.pathname;
+    while (pathname.startsWith("/action/")) {
+      pathname = pathname.slice("/action".length);
+    }
+    form.action = `/action${pathname}${action.search}`;
+  });
+}
+
 async function fetchPage(path, signal) {
   let lastError;
   for (let attempt = 0; attempt < 10; attempt += 1) {
@@ -460,18 +475,7 @@ async function navigateTo(href, addHistory) {
     const page = await fetchPage(`${target.pathname}${target.search}`, controller.signal);
     if (controller.signal.aborted) return;
     const pageMain = page.querySelector("main");
-    pageMain.querySelectorAll('img[src^="/posts/"], img[src^="/teachers/"]').forEach((image) => {
-      image.src = backendUrl(image.getAttribute("src"));
-    });
-    pageMain.querySelectorAll('form[method="post"][action^="/"]').forEach((form) => {
-      const action = new URL(form.action, window.location.origin);
-      if (action.origin === window.location.origin) {
-        const pathname = action.pathname.startsWith("/action/")
-          ? action.pathname.slice("/action".length)
-          : action.pathname;
-        form.action = `/action${pathname}${action.search}`;
-      }
-    });
+    preparePageMain(pageMain);
     appMain.innerHTML = pageMain.innerHTML;
     appMain.setAttribute("aria-busy", "false");
     bindLoginForms(appMain);
@@ -502,6 +506,7 @@ function bindLoginForms(root = appMain) {
       if (submitButton) submitButton.disabled = true;
 
       try {
+        const destination = form.action.includes("/admin/login") ? "/admin" : "/teachers/dashboard";
         const response = await fetch(form.action, {
           method: "POST",
           body: new FormData(form),
@@ -510,11 +515,15 @@ function bindLoginForms(root = appMain) {
           redirect: "follow",
         });
         const html = await response.text();
-        const page = new DOMParser().parseFromString(html, "text/html");
-        const pageMain = page.querySelector("main");
+        let page = new DOMParser().parseFromString(html, "text/html");
+        let pageMain = page.querySelector("main");
+        if (response.ok && response.redirected) {
+          page = await fetchPage(destination, new AbortController().signal);
+          pageMain = page.querySelector("main");
+        }
 
-        const destination = form.action.includes("/admin/login") ? "/admin" : "/teachers/dashboard";
         if (response.ok && pageMain && pageMain.querySelector(".admin-section")) {
+          preparePageMain(pageMain);
           window.history.pushState({}, "", destination);
           appMain.innerHTML = pageMain.innerHTML;
           appMain.setAttribute("aria-busy", "false");
@@ -525,9 +534,11 @@ function bindLoginForms(root = appMain) {
         }
 
         if (response.ok && pageMain) {
+          preparePageMain(pageMain);
           appMain.innerHTML = pageMain.innerHTML;
           appMain.setAttribute("aria-busy", "false");
           bindLoginForms(appMain);
+          bindLoginRoleTabs(appMain);
         } else {
           throw new Error("Воридшавӣ иҷро нашуд. Лутфан аз нав кӯшиш кунед.");
         }
