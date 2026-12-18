@@ -450,6 +450,7 @@ async function navigateTo(href, addHistory) {
     });
     appMain.innerHTML = pageMain.innerHTML;
     appMain.setAttribute("aria-busy", "false");
+    bindLoginForms(appMain);
     document.title = page.title || "Факултети соҳибкорӣ";
     setLanguage(localStorage.getItem("faculty-language") || "tg");
     if (target.hash) {
@@ -462,6 +463,65 @@ async function navigateTo(href, addHistory) {
     showPageError();
   }
 }
+
+function bindLoginForms(root = appMain) {
+  root.querySelectorAll('form[action="/action/admin/login"], form[action="/action/teachers/login"]').forEach((form) => {
+    if (form.dataset.asyncBound === "true") return;
+    form.dataset.asyncBound = "true";
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const submitButton = form.querySelector('[type="submit"]');
+      if (submitButton) submitButton.disabled = true;
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          credentials: "include",
+          headers: { Accept: "text/html" },
+          redirect: "follow",
+        });
+        const html = await response.text();
+        const page = new DOMParser().parseFromString(html, "text/html");
+        const pageMain = page.querySelector("main");
+
+        const destination = form.action.includes("/admin/login") ? "/admin" : "/teachers/dashboard";
+        if (response.ok && pageMain && pageMain.querySelector(".admin-section")) {
+          window.history.pushState({}, "", destination);
+          appMain.innerHTML = pageMain.innerHTML;
+          appMain.setAttribute("aria-busy", "false");
+          document.title = page.title || "Панели идоракунӣ";
+          setLanguage(localStorage.getItem("faculty-language") || "tg");
+          window.scrollTo(0, 0);
+          return;
+        }
+
+        if (response.ok && pageMain) {
+          appMain.innerHTML = pageMain.innerHTML;
+          appMain.setAttribute("aria-busy", "false");
+          bindLoginForms(appMain);
+        } else {
+          throw new Error("Воридшавӣ иҷро нашуд. Лутфан аз нав кӯшиш кунед.");
+        }
+      } catch (error) {
+        const existingError = appMain.querySelector(".form-error");
+        if (existingError) {
+          existingError.textContent = error.message;
+        } else {
+          const errorBox = document.createElement("div");
+          errorBox.className = "form-error";
+          errorBox.setAttribute("role", "alert");
+          errorBox.textContent = error.message;
+          form.prepend(errorBox);
+        }
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+      }
+    });
+  });
+}
+
+bindLoginForms();
 
 if (appMain && homeMarkup !== undefined) {
   document.addEventListener("click", (event) => {

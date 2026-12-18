@@ -4,6 +4,8 @@
 /action/* https://feim-l041.onrender.com/:splat 200!
 /static/* /:splat 200!
 /about /home.html 200!
+/departments /home.html 200!
+/departments/* /home.html 200!
 /leadership /home.html 200!
 /leadership/* /home.html 200!
 /specialties /home.html 200!

@@ -12,6 +12,11 @@ def specialties(request: Request):
     return render(request, "departments.html", departments=DEPARTMENTS, page_title="Рӯйхати ихтисосҳо")
 
 
+@router.get("/departments")
+def departments(request: Request):
+    return render(request, "departments.html", departments=DEPARTMENTS, page_title="Рӯйхати кафедраҳо")
+
+
 @router.get("/api/specialties")
 def specialties_api():
     return {"departments": DEPARTMENTS}
