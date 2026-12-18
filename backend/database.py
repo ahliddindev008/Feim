@@ -3,7 +3,7 @@ from typing import Any
 import psycopg
 from psycopg.rows import dict_row
 
-from .config import DATABASE_URL
+from .config import DATABASE_URL, ENVIRONMENT
 
 if not DATABASE_URL.startswith(("postgres://", "postgresql://")):
     raise RuntimeError("DATABASE_URL-и PostgreSQL бояд дар муҳит ё файли .env муайян шавад")
@@ -28,13 +28,15 @@ class PostgreSQLConnection:
 
 
 def connect_db() -> PostgreSQLConnection:
+    options = {"sslmode": "require"} if ENVIRONMENT == "production" else {}
     return PostgreSQLConnection(
-        psycopg.connect(DATABASE_URL, row_factory=dict_row)
+        psycopg.connect(DATABASE_URL, row_factory=dict_row, **options)
     )
 
 
 def init_db() -> None:
-    with psycopg.connect(DATABASE_URL) as db:
+    options = {"sslmode": "require"} if ENVIRONMENT == "production" else {}
+    with psycopg.connect(DATABASE_URL, **options) as db:
         db.execute(
             """
             CREATE TABLE IF NOT EXISTS schedule (

@@ -1,4 +1,3 @@
-import time
 from typing import Annotated
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
@@ -7,28 +6,14 @@ from fastapi.responses import RedirectResponse, Response
 from ..article_files import MAX_ARTICLE_FILE_SIZE, extract_article_text
 from ..database import connect_db
 from ..services import save_post_image, render
+from ..security import LoginAttemptLimiter
 from ..teacher_auth import require_teacher, verify_password
 
 
 router = APIRouter()
-LOGIN_ATTEMPTS: dict[str, list[float]] = {}
 MAX_LOGIN_ATTEMPTS = 5
 LOGIN_WINDOW_SECONDS = 15 * 60
-
-
-def _login_attempt_allowed(client_ip: str) -> bool:
-    now = time.monotonic()
-    attempts = [
-        attempt
-        for attempt in LOGIN_ATTEMPTS.get(client_ip, [])
-        if now - attempt < LOGIN_WINDOW_SECONDS
-    ]
-    LOGIN_ATTEMPTS[client_ip] = attempts
-    return len(attempts) < MAX_LOGIN_ATTEMPTS
-
-
-def _record_login_attempt(client_ip: str) -> None:
-    LOGIN_ATTEMPTS.setdefault(client_ip, []).append(time.monotonic())
+LOGIN_LIMITER = LoginAttemptLimiter(MAX_LOGIN_ATTEMPTS, LOGIN_WINDOW_SECONDS)
 
 
 @router.get("/teachers/login")
@@ -51,8 +36,15 @@ def teacher_login_submit(
     password: Annotated[str, Form()],
 ):
     client_ip = request.client.host if request.client else "unknown"
-    if not _login_attempt_allowed(client_ip):
+    if not LOGIN_LIMITER.allowed(client_ip):
         raise HTTPException(status_code=429, detail="Бисёр кӯшиши воридшавӣ. Баъдтар дубора кӯшиш кунед")
+    if len(username) > 50 or len(password) > 256:
+        LOGIN_LIMITER.record(client_ip)
+        return render(
+            request,
+            "teacher_login.html",
+            error="Номи корбар ё рамз нодуруст аст",
+        )
     with connect_db() as db:
         teacher = db.execute(
             """
@@ -63,13 +55,13 @@ def teacher_login_submit(
             (username.strip(),),
         ).fetchone()
     if teacher is None or not verify_password(password, teacher["password_hash"]):
-        _record_login_attempt(client_ip)
+        LOGIN_LIMITER.record(client_ip)
         return render(
             request,
             "teacher_login.html",
             error="Номи корбар ё рамз нодуруст аст",
         )
-    LOGIN_ATTEMPTS.pop(client_ip, None)
+    LOGIN_LIMITER.reset(client_ip)
     request.session.clear()
     request.session["user_type"] = "teacher"
     request.session["teacher_id"] = teacher["id"]

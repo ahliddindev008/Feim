@@ -60,7 +60,7 @@
             </div>
           </details>
           <details class="nav-group">
-            <summary><span data-i18n="nav_student_life">Ҳаёти донишҷӯён</span><span aria-hidden="true">⌄</span></summary>
+            <summary><span data-i18n="nav_student_life">Барои донишҷӯён</span><span aria-hidden="true">⌄</span></summary>
             <div class="nav-submenu">
               <a href="/announcements" data-i18n="announcements">Эълонҳо</a>
             </div>
@@ -254,7 +254,7 @@
 <section class="section news-band"><div class="container"><div class="section-heading"><div><span class="section-kicker" data-i18n="latest_news">НАВИГАРИҲО</span><h2 data-i18n="news">Хабарҳо</h2></div><a class="text-link" href="/news" data-i18n="all_news">Ҳамаи хабарҳо <span>→</span></a></div>
   {% if news %}<div class="post-grid">{% for post in news %}<a class="post-card" href="/posts/{{ post.id }}">{% if post.image_url %}<img src="{{ post.image_url }}" alt="">{% else %}<div class="post-placeholder"><span>NEWS / {{ "%02d"|format(loop.index) }}</span><b>Ф</b></div>{% endif %}<div class="post-card-copy"><small>{{ post.created_at }}</small><h3>{{ post.title }}</h3>{% if post.summary %}<p class="post-summary">{{ post.summary }}</p>{% endif %}<span class="read-more" data-i18n="read_more">Муфассал →</span></div></a>{% endfor %}</div>{% else %}<div class="empty-state"><span class="empty-icon">✳</span><p data-i18n="no_news">Ҳоло хабар нашр нашудааст.</p></div>{% endif %}
 </div></section>
-<section class="container announcement-strip"><div class="strip-symbol">!</div><div><span class="section-kicker" data-i18n="important">МУҲИМ</span><h2 data-i18n="stay_updated">Аз эълонҳо бохабар бошед</h2><p data-i18n="stay_updated_text">Маълумоти тоза дар бораи ҳаёти донишҷӯӣ ва чорабиниҳо.</p></div><a class="button button-dark" href="/announcements" data-i18n="view_announcements">Дидани эълонҳо <span>↗</span></a></section>
+<section class="container announcement-strip"><div class="strip-symbol">!</div><div><span class="section-kicker" data-i18n="important">МУҲИМ</span><h2 data-i18n="stay_updated">Аз эълонҳо бохабар бошед</h2><p data-i18n="stay_updated_text">Маълумоти тоза дар бораи  донишҷӯӣ ва чорабиниҳо.</p></div><a class="button button-dark" href="/announcements" data-i18n="view_announcements">Дидани эълонҳо <span>↗</span></a></section>
 
 {% elif page == 'exam_specialties.html' %}
 <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><span>{{ page_title }}</span></div><span class="section-kicker">МАЪЛУМОТИ ДОНИШҶӮЁН</span><h1>{{ page_title }}</h1><p>Барои дидани ҷадвал аввал ихтисосро интихоб кунед.</p></div></section>

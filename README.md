@@ -87,9 +87,18 @@ ENVIRONMENT=production
 DATABASE_URL=postgresql://...
 SESSION_SECRET=коди_тасодуфии_ҳадди_ақалл_32_аломат
 ADMIN_USERNAME=номи_админ
-ADMIN_PASSWORD=рамзи_қавӣ
+ADMIN_PASSWORD=рамзи_тасодуфии_ҳадди_ақалл_16_аломат
 COOKIE_SECURE=true
 CORS_ORIGINS=https://feim.netlify.app
+BACKEND_ORIGIN=https://feim-l041.onrender.com
 ```
 
 `script.js` функсияҳои `window.apiGet(path)` ва `window.apiSubmit(path, formData)`-ро барои дархостҳои frontend ба backend таъмин мекунад. Маълумоти cookie/session бо `credentials: "include"` фиристода мешавад.
+
+Дар production backend бо `SESSION_SECRET`-и камаш 32 аломат, `ADMIN_PASSWORD`-и камаш 16 аломат, `COOKIE_SECURE=true` ва танҳо origin-ҳои HTTPS оғоз мешавад. Барои PostgreSQL пайвасти TLS ҳатмист. Сиррҳоро дар Render Environment Variables нигоҳ доред, на дар Git; калидҳоро маҳаллӣ созед ва ба касе нафиристед, масалан:
+
+```sh
+python3 -c 'import secrets; print(secrets.token_urlsafe(48))'
+```
+
+Backend Origin ва `CORS_ORIGINS`-ро ба доменҳои воқеии production мутобиқ кунед. Маҳдудкунии кӯшиши воридшавӣ дар ҳамин код дар ҳудуди як раванди сервер амал мекунад; барои муҳофизати пурратар MFA ва маҳдудкунии сатҳи CDN/WAF ё маҳдудкунии муштараки ҳамаи instance-ҳои серверро низ фаъол кунед.

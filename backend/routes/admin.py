@@ -1,6 +1,5 @@
 import os
 import secrets
-import time
 import uuid
 from typing import Annotated
 
@@ -19,23 +18,13 @@ from ..services import (
     validate_schedule,
     validate_schedule_values,
 )
+from ..security import LoginAttemptLimiter
 
 
 router = APIRouter()
-LOGIN_ATTEMPTS: dict[str, list[float]] = {}
 MAX_LOGIN_ATTEMPTS = 5
 LOGIN_WINDOW_SECONDS = 15 * 60
-
-
-def login_attempt_allowed(client_ip: str) -> bool:
-    now = time.monotonic()
-    attempts = [attempt for attempt in LOGIN_ATTEMPTS.get(client_ip, []) if now - attempt < LOGIN_WINDOW_SECONDS]
-    LOGIN_ATTEMPTS[client_ip] = attempts
-    return len(attempts) < MAX_LOGIN_ATTEMPTS
-
-
-def record_login_attempt(client_ip: str) -> None:
-    LOGIN_ATTEMPTS.setdefault(client_ip, []).append(time.monotonic())
+LOGIN_LIMITER = LoginAttemptLimiter(MAX_LOGIN_ATTEMPTS, LOGIN_WINDOW_SECONDS)
 
 
 @router.get("/admin/login")
@@ -52,8 +41,11 @@ def admin_login_submit(
     password: Annotated[str, Form()],
 ):
     client_ip = request.client.host if request.client else "unknown"
-    if not login_attempt_allowed(client_ip):
+    if not LOGIN_LIMITER.allowed(client_ip):
         raise HTTPException(status_code=429, detail="Бисёр кӯшиши воридшавӣ. Баъд аз чанд дақиқа дубора кӯшиш кунед")
+    if len(username) > 128 or len(password) > 256:
+        LOGIN_LIMITER.record(client_ip)
+        return render(request, "login.html", error="Логин ё рамз нодуруст аст")
 
     expected_user = os.getenv("ADMIN_USERNAME", "").strip()
     expected_password = os.getenv("ADMIN_PASSWORD", "").strip()
@@ -61,11 +53,11 @@ def admin_login_submit(
         raise HTTPException(status_code=503, detail="Маълумоти воридшавии админ танзим нашудааст")
 
     if secrets.compare_digest(username, expected_user) and secrets.compare_digest(password, expected_password):
-        LOGIN_ATTEMPTS.pop(client_ip, None)
+        LOGIN_LIMITER.reset(client_ip)
         request.session.clear()
         request.session["is_admin"] = True
         return RedirectResponse("/admin", status_code=303)
-    record_login_attempt(client_ip)
+    LOGIN_LIMITER.record(client_ip)
     return render(request, "login.html", error="Логин ё рамз нодуруст аст")
 
 

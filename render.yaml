@@ -12,3 +12,5 @@ services:
         value: "true"
       - key: CORS_ORIGINS
         value: https://feim.netlify.app
+      - key: BACKEND_ORIGIN
+        value: https://feim-l041.onrender.com
