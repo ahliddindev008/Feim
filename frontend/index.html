@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7fb">
   <title>Факултети соҳибкорӣ ва менечменти байналмилалии Донигоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон</title>
+  <link rel="icon" type="image/jpeg" href="/static/images/факултет.jpg">
   <link rel="stylesheet" href="/static/style.css?v=11">
   <script src="/static/config.js?v=3"></script>
-  <script defer src="/static/script.js?v=7"></script>
+  <script defer src="/static/script.js?v=8"></script>
 </head>
 <body>
   <header class="site-header">
@@ -40,6 +41,7 @@
             <summary><span data-i18n="nav_about">Маълумоти умумӣ</span><span aria-hidden="true">⌄</span></summary>
             <div class="nav-submenu">
               <a href="/leadership" data-i18n="leadership">Роҳбарият</a>
+              <a href="/about" data-i18n="about_faculty">Дар бораи факултет</a>
               <a href="/departments" data-i18n="departments">Кафедраҳо</a>
               <a href="/specialties" data-i18n="specialties">Ихтисосҳо</a>
             </div>
@@ -255,6 +257,48 @@
   {% if news %}<div class="post-grid">{% for post in news %}<a class="post-card" href="/posts/{{ post.id }}">{% if post.image_url %}<img src="{{ post.image_url }}" alt="">{% else %}<div class="post-placeholder"><span>NEWS / {{ "%02d"|format(loop.index) }}</span><b>Ф</b></div>{% endif %}<div class="post-card-copy"><small>{{ post.created_at }}</small><h3>{{ post.title }}</h3>{% if post.summary %}<p class="post-summary">{{ post.summary }}</p>{% endif %}<span class="read-more" data-i18n="read_more">Муфассал →</span></div></a>{% endfor %}</div>{% else %}<div class="empty-state"><span class="empty-icon">✳</span><p data-i18n="no_news">Ҳоло хабар нашр нашудааст.</p></div>{% endif %}
 </div></section>
 <section class="container announcement-strip"><div class="strip-symbol">!</div><div><span class="section-kicker" data-i18n="important">МУҲИМ</span><h2 data-i18n="stay_updated">Аз эълонҳо бохабар бошед</h2><p data-i18n="stay_updated_text">Маълумоти тоза дар бораи  донишҷӯӣ ва чорабиниҳо.</p></div><a class="button button-dark" href="/announcements" data-i18n="view_announcements">Дидани эълонҳо <span>↗</span></a></section>
+
+{% elif page == 'about.html' %}
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><span>Дар бораи факултет</span></div>
+    <span class="section-kicker">МАЪЛУМОТИ ФАКУЛТЕТ</span>
+    <h1>Дар бораи факултет</h1>
+    <p>Маълумотнома оид ба фаъолияти факултет.</p>
+  </div>
+</section>
+<article class="container article-content">
+  <h2>Маълумотнома</h2>
+  <p><em>оид ба фаъолияти факултети соҳибкорӣ ва менеҷменти байналмилалии Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон</em></p>
+  <p>Садорати факултети соҳибкорӣ ва менеҷменти байналмилалии Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон ба маълумоти Шумо мерасонад, ки факултет дар асоси Қарори Ҳукумати Ҷумҳурии Тоҷикистон аз 26 феврали соли 2026 таҳти № 100 дар заминаи Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон ташкил гардида, дорои 11 ихтисоси амалкунанда мебошад.</p>
+
+  <h2>Ихтисосҳои амалкунанда</h2>
+  <ol>
+    <li><strong>1-250101</strong> — Назарияи иқтисодӣ — 2 гурӯҳ</li>
+    <li><strong>1-25010705</strong> — Иқтисодиёт ва идоракунӣ дар корхонаҳои савдо — 1 гурӯҳ</li>
+    <li><strong>1-25010711</strong> — Иқтисодиёт ва идора дар корхонаи саноатӣ — 4 гурӯҳ</li>
+    <li><strong>1-25010731</strong> — Иқтисодиёт ва ташкили фаъолияти соҳибкорӣ — 3 гурӯҳ</li>
+    <li><strong>1-260202</strong> — Менеҷмент — 6 гурӯҳ</li>
+    <li><strong>1-26020202</strong> — Менеҷменти байналмилалӣ — 2 гурӯҳ</li>
+    <li><strong>1-260203</strong> — Маркетинг — 2 гурӯҳ</li>
+    <li><strong>1-27010110</strong> — Иқтисодиёт ва ташкили истеҳсолот (энергетика) — 4 гурӯҳ</li>
+    <li><strong>1-27010116</strong> — Иқтисодиёт ва ташкили истеҳсолот (саноати сабук) — 1 гурӯҳ</li>
+    <li><strong>1-27010120</strong> — Иқтисодиёт ва ташкили истеҳсолот (саноати хӯрокворӣ) — 1 гурӯҳ</li>
+    <li><strong>1-26020203</strong> — Менеҷменти инноватсионӣ — 1 гурӯҳ</li>
+  </ol>
+  <p>Дар факултет донишҷӯён аз рӯи 11 ихтисос дар гурӯҳҳои таълимӣ таҳсил мекунанд. Таълим бо забонҳои тоҷикӣ ва русӣ ба роҳ монда шудааст.</p>
+
+  <h2>Ҳайати омӯзгорон</h2>
+  <p>Барои пешбурди фаъолияти таълимию методӣ ва илмӣ дар факултет 51 омӯзгор ба кор ҷалб шудаанд:</p>
+  <ul>
+    <li>Омӯзгорони асосӣ — 25 нафар (49%).</li>
+    <li>Омӯзгорони ҳамкор — 26 нафар (51%).</li>
+    <li>Омӯзгорони дорои унвони илмӣ — 27 нафар.</li>
+  </ul>
+
+  <h2>Донишҷӯён</h2>
+  <p>Дар факултет ҳамагӣ 706 донишҷӯ таҳсил мекунанд: 54 духтар ва 652 писар. Аз онҳо 181 нафар дар шакли ройгон ва 525 нафар дар шакли шартномавӣ таҳсил менамоянд.</p>
+</article>
 
 {% elif page == 'exam_specialties.html' %}
 <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><span>{{ page_title }}</span></div><span class="section-kicker">МАЪЛУМОТИ ДОНИШҶӮЁН</span><h1>{{ page_title }}</h1><p>Барои дидани ҷадвал аввал ихтисосро интихоб кунед.</p></div></section>

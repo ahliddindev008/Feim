@@ -67,7 +67,7 @@ Netlify саҳифаҳои фронтендро мустақилона меди�
 
 Фронтенд бо FastAPI тавассути саҳифаҳои Jinja2 ва JSON API кор мекунад:
 
-- Саҳифаҳои HTML: `/`, `/leadership`, `/specialties`, `/schedule`, `/exams`, `/ratings`, `/articles`, `/news`, `/announcements`
+- Саҳифаҳои HTML: `/`, `/leadership`, `/about`, `/specialties`, `/schedule`, `/exams`, `/ratings`, `/articles`, `/news`, `/announcements`
 - Дар `/exams` ва `/ratings` аввал рӯйхати ихтисосҳо нишон дода мешавад; баъди интихоби ихтисос саҳифаи ҷадвали он кушода мешавад.
 - Кабинети омӯзгор: `/teachers/login` ва `/teachers/dashboard`
 - Маълумоти JSON: `/api/home`, `/api/leadership`, `/api/specialties`, `/api/schedule`, `/api/posts`

@@ -36,6 +36,11 @@ def home(request: Request):
     )
 
 
+@router.get("/about")
+def about_faculty(request: Request):
+    return render(request, "about.html", page_title="Дар бораи факултет")
+
+
 @router.get("/api/home")
 def home_api():
     with connect_db() as db:

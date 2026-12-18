@@ -145,7 +145,7 @@ const translations = {
     home: "Асосӣ", nav_menu: "Меню", nav_about: "Маълумоти умумӣ",
     nav_learning: "Раванди таълим", nav_science: "Илм ва инноватсия",
     nav_student_life: "Барои донишҷӯён",
-    leadership: "Роҳбарият", departments: "Кафедраҳо", specialties: "Ихтисосҳо", schedule: "Ҷадвали дарсҳо",
+    leadership: "Роҳбарият", about_faculty: "Дар бораи факултет", departments: "Кафедраҳо", specialties: "Ихтисосҳо", schedule: "Ҷадвали дарсҳо",
     exams: "Ҷадвали имтиҳонҳо", ratings: "Ҷадвали рейтинг", articles: "Мақолаҳои илмӣ",
     teacher_portal: "Кабинети омӯзгор", admin_portal: "Панели идоракунӣ",
     quick_links: "Дастрасии зуд", quick_schedule_text: "Дарсҳо аз рӯи гурӯҳ",
@@ -178,7 +178,7 @@ const translations = {
     home: "Главная", nav_menu: "Меню", nav_about: "Общая информация",
     nav_learning: "Учебный процесс", nav_science: "Наука и инновации",
     nav_student_life: "Для студентов",
-    leadership: "Руководство", departments: "Кафедры", specialties: "Специальности",
+    leadership: "Руководство", about_faculty: "О факультете", departments: "Кафедры", specialties: "Специальности",
     schedule: "Расписание", exams: "Расписание экзаменов", ratings: "Расписание рейтинга", articles: "Научные статьи",
     teacher_portal: "Кабинет преподавателя", admin_portal: "Панель администратора",
     quick_links: "Быстрый доступ", quick_schedule_text: "Расписание по группам",
@@ -211,7 +211,7 @@ const translations = {
     home: "Home", nav_menu: "Menu", nav_about: "General information",
     nav_learning: "Learning", nav_science: "Science and innovation",
     nav_student_life: "For students",
-    leadership: "Leadership", departments: "Departments", specialties: "Specialties",
+    leadership: "Leadership", about_faculty: "About the faculty", departments: "Departments", specialties: "Specialties",
     schedule: "Class schedule", exams: "Exam schedule", ratings: "Rating schedule", articles: "Scientific articles",
     teacher_portal: "Teacher portal", admin_portal: "Admin panel",
     quick_links: "Quick access", quick_schedule_text: "Classes by study group",
@@ -276,6 +276,14 @@ if (menuToggle) {
   menuToggle.addEventListener("click", () => {
     const open = document.body.classList.toggle("menu-open");
     menuToggle.setAttribute("aria-expanded", String(open));
+  });
+}
+
+function closeMenus() {
+  document.body.classList.remove("menu-open");
+  menuToggle?.setAttribute("aria-expanded", "false");
+  document.querySelectorAll(".nav-group[open], .access-menu[open]").forEach((menu) => {
+    menu.open = false;
   });
 }
 
@@ -409,6 +417,7 @@ async function fetchPage(path, signal) {
 async function navigateTo(href, addHistory) {
   const target = new URL(href, window.location.origin);
   if (target.origin !== window.location.origin || !appMain) return;
+  closeMenus();
   const destination = `${target.pathname}${target.search}${target.hash}`;
   if (addHistory) window.history.pushState({}, "", destination);
   activePageRequest?.abort();
@@ -417,7 +426,6 @@ async function navigateTo(href, addHistory) {
     appMain.innerHTML = homeMarkup;
     appMain.setAttribute("aria-busy", "false");
     document.title = homeTitle;
-    document.body.classList.remove("menu-open");
     window.scrollTo(0, 0);
     loadHomeNews();
     return;
@@ -426,7 +434,6 @@ async function navigateTo(href, addHistory) {
   const controller = new AbortController();
   activePageRequest = controller;
   showPageLoading();
-  document.body.classList.remove("menu-open");
 
   try {
     const page = await fetchPage(`${target.pathname}${target.search}`, controller.signal);
@@ -469,10 +476,9 @@ if (appMain && homeMarkup !== undefined) {
     const link = event.target.closest("a[href]");
     if (!link || link.target || link.hasAttribute("download")) return;
     const target = new URL(link.href, window.location.origin);
-    if (
-      target.origin !== window.location.origin ||
-      (target.pathname === window.location.pathname && target.search === window.location.search)
-    ) return;
+    if (target.origin !== window.location.origin) return;
+    closeMenus();
+    if (target.pathname === window.location.pathname && target.search === window.location.search) return;
     event.preventDefault();
     navigateTo(target.href, true);
   });

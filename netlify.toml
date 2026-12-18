@@ -38,6 +38,12 @@
   force = true
 
 [[redirects]]
+  from = "/about"
+  to = "/home.html"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/leadership/*"
   to = "/home.html"
   status = 200
