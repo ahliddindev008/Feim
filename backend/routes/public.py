@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Request
+from fastapi.responses import RedirectResponse
 
 from ..database import connect_db
 from ..faculty_data import FACULTY_INFO
@@ -39,6 +40,15 @@ def home(request: Request):
 @router.get("/about")
 def about_faculty(request: Request):
     return render(request, "about.html", page_title="Дар бораи факултет")
+
+
+@router.get("/login")
+def unified_login(request: Request):
+    if request.session.get("is_admin"):
+        return RedirectResponse("/admin", status_code=303)
+    if request.session.get("user_type") == "teacher" and request.session.get("teacher_id"):
+        return RedirectResponse("/teachers/dashboard", status_code=303)
+    return render(request, "unified_login.html", error=None)
 
 
 @router.get("/api/home")

@@ -140,6 +140,12 @@
   force = true
 
 [[redirects]]
+  from = "/login"
+  to = "/home.html"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/admin/*"
   to = "/home.html"
   status = 200

@@ -21,6 +21,7 @@
 /ratings /home.html 200!
 /ratings/* /home.html 200!
 /posts/* /home.html 200!
+/login /home.html 200!
 /admin /home.html 200!
 /admin/* /home.html 200!
 /teachers /home.html 200!

@@ -229,7 +229,7 @@ const translations = {
     home_specialties_label: "study programs", home_degrees_label: "faculty with academic degrees",
     exams_text: "Choose a specialty first, then open its schedule.",
     ratings_text: "Choose a specialty first, then open its rating schedule.",
-    news: "News", announcements: "Announcements", login: "Admin sign in",
+    news: "News", announcements: "Announcements", login: "Sign in",
     footer_note: "Learn. Grow. Find new opportunities.", contact: "Contact",
     contact_details: "Contact details", rights: "All rights reserved",
     latest_news: "LATEST UPDATES", all_news: "All news", read_more: "Read more →",
@@ -256,6 +256,20 @@ if (languageSelect) {
   languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
   setLanguage(languageSelect.value);
 }
+
+document.querySelectorAll(".login-role-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const role = tab.dataset.loginRole;
+    document.querySelectorAll(".login-role-tab").forEach((item) => {
+      const active = item === tab;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll(".login-role-panel").forEach((panel) => {
+      panel.hidden = panel.dataset.loginPanel !== role;
+    });
+  });
+});
 
 const themeButton = document.querySelector(".theme-toggle");
 const savedTheme = localStorage.getItem("faculty-theme");

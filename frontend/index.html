@@ -23,13 +23,7 @@
           <option value="tg">ТҶ</option><option value="ru">РУ</option><option value="en">EN</option>
         </select>
         <button class="theme-toggle" type="button" aria-label="Иваз кардани реҷаи ранг"><span class="theme-icon">☾</span></button>
-        <details class="access-menu">
-          <summary class="login-link"><span data-i18n="login">Воридшавӣ</span><span class="access-menu-chevron" aria-hidden="true">⌄</span></summary>
-          <div class="access-menu-options">
-            <a href="/teachers/login" data-i18n="teacher_portal">Кабинети омӯзгор</a>
-            <a href="/admin/login" data-i18n="admin_portal">Панели идоракунӣ</a>
-          </div>
-        </details>
+        <a class="login-link" href="/login"><span data-i18n="login">Воридшавӣ</span></a>
       </div>
     </div>
     <div class="main-nav-band">
@@ -344,6 +338,36 @@
 
 {% elif page == 'login.html' %}
 <section class="login-section"><div class="login-card"><div class="login-emblem">БС</div><span class="section-kicker">ПАНЕЛИ ИДОРАКУНӢ</span><h1>Воридшавии админ</h1><p>Барои идора кардани ҷадвал, хабарҳо ва эълонҳо ворид шавед.</p>{% if error %}<div class="form-error" role="alert">{{ error }}</div>{% endif %}<form method="post" action="/admin/login" class="form-stack"><label>Логин<input name="username" autocomplete="username" required></label><label>Рамз<input type="password" name="password" autocomplete="current-password" required></label><button class="button button-dark button-wide" type="submit">Ворид шудан <span>→</span></button></form><a class="back-link" href="/">← Бозгашт ба сомона</a></div></section>
+
+{% elif page == 'unified_login.html' %}
+<section class="login-section">
+  <div class="login-card unified-login-card">
+    <div class="login-emblem">ВШ</div>
+    <span class="section-kicker">ВОРИДШАВӢ БА СОМОНА</span>
+    <h1>Интихоби шахси воридшаванда</h1>
+    <div class="login-role-tabs" role="tablist" aria-label="Навъи воридшавӣ">
+      <button type="button" class="login-role-tab active" role="tab" aria-selected="true" data-login-role="teacher">Омӯзгор</button>
+      <button type="button" class="login-role-tab" role="tab" aria-selected="false" data-login-role="admin">Админ</button>
+    </div>
+    <div class="login-role-panel" data-login-panel="teacher">
+      <p>Бо логин ва рамзе, ки аз админ гирифтаед, ворид шавед.</p>
+      <form method="post" action="/teachers/login" class="form-stack">
+        <label>Логин<input name="username" autocomplete="username" required></label>
+        <label>Рамз<input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="button button-dark button-wide" type="submit">Ворид шудани омӯзгор <span>→</span></button>
+      </form>
+    </div>
+    <div class="login-role-panel" data-login-panel="admin" hidden>
+      <p>Барои идора кардани ҷадвал, хабарҳо ва эълонҳо ворид шавед.</p>
+      <form method="post" action="/admin/login" class="form-stack">
+        <label>Логин<input name="username" autocomplete="username" required></label>
+        <label>Рамз<input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="button button-dark button-wide" type="submit">Ворид шудани админ <span>→</span></button>
+      </form>
+    </div>
+    <a class="back-link" href="/">← Бозгашт ба сомона</a>
+  </div>
+</section>
 
 {% elif page == 'person.html' %}
 <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><a href="/leadership">Роҳбарият</a><span>/</span><span>{{ person.name }}</span></div><span class="section-kicker">{% if person.profile %}ПРОФИЛИ РОҲБАРИЯТ{% else %}РОҲБАРИЯТИ ФАКУЛТЕТ{% endif %}</span>{% if person.profile %}<h1>Маълумот дар бораи роҳбар</h1><p>Маълумоти касбӣ ва фаъолияти роҳбарияти факултет.</p>{% else %}<h1>{{ person.name }}</h1><p>{{ person.role }}</p>{% endif %}</div></section>
