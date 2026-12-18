@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f5f7fb">
   <title>Факултети соҳибкорӣ ва менечменти байналмилалии Донигоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон</title>
   <link rel="icon" type="image/jpeg" href="/static/images/факултет.jpg">
-  <link rel="stylesheet" href="/static/style.css?v=12">
+  <link rel="stylesheet" href="/static/style.css?v=13">
   <script src="/static/config.js?v=3"></script>
-  <script defer src="/static/script.js?v=10"></script>
+  <script defer src="/static/script.js?v=11"></script>
 </head>
 <body>
   <header class="site-header">
@@ -314,7 +314,7 @@
 <section class="section container"><div class="people-grid">{% for person in people %}<a class="person-card" href="/leadership/{{ person.id }}"><div class="person-image">{% if person.image %}<img src="/static/images/{{ person.image }}" alt="{{ person.name }}">{% else %}<span class="person-image-placeholder" aria-hidden="true">{{ person.initials }}</span>{% endif %}<span class="person-arrow">↗</span></div><div class="person-copy"><span class="person-role">{{ person.role }}</span><h2>{{ person.name }}</h2><p>{{ person.summary }}</p><span class="text-link">Маълумоти бештар <span>→</span></span></div></a>{% endfor %}</div></section>
 
 {% elif page == 'teacher_login.html' %}
-<section class="login-section"><div class="login-card"><div class="login-emblem">О</div><span class="section-kicker">КАБИНЕТИ ОМӮЗГОР</span><h1>Воридшавии омӯзгор</h1><p>Бо логин ва рамзе, ки аз админ гирифтаед, ворид шавед.</p>{% if error %}<div class="form-error" role="alert">{{ error }}</div>{% endif %}<form method="post" action="/action/teachers/login" class="form-stack"><label>Логин<input name="username" autocomplete="username" required></label><label>Рамз<input type="password" name="password" autocomplete="current-password" required></label><button class="button button-dark button-wide" type="submit">Ворид шудан <span>→</span></button></form><a class="back-link" href="/">← Бозгашт ба сомона</a></div></section>
+<section class="login-section"><div class="login-card"><div class="login-emblem">О</div><span class="section-kicker">КАБИНЕТИ ОМӮЗГОР</span><h1>Воридшавии омӯзгор</h1><p>Бо логин ва рамзе, ки аз админ гирифтаед, ворид шавед.</p>{% if error %}<div class="form-error" role="alert">{{ error }}</div>{% endif %}<form method="post" action="/teachers/login" class="form-stack"><label>Логин<input name="username" autocomplete="username" required></label><label>Рамз<input type="password" name="password" autocomplete="current-password" required></label><button class="button button-dark button-wide" type="submit">Ворид шудан <span>→</span></button></form><a class="back-link" href="/">← Бозгашт ба сомона</a></div></section>
 
 {% elif page == 'teacher_dashboard.html' %}
 <section class="page-hero admin-hero"><div class="container"><div class="breadcrumbs"><a href="/">Асосӣ</a><span>/</span><span>Кабинети омӯзгор</span></div><span class="section-kicker">КАБИНЕТИ ОМӮЗГОР</span><h1>{{ teacher.full_name }}</h1><p>Мақоларо пур кунед — баъди фиристодан дар саҳифаи мақолаҳои илмӣ нашр мешавад.</p><form method="post" action="/teachers/logout"><button class="button button-outline" type="submit">Баромадан ↗</button></form></div></section>
@@ -335,7 +335,7 @@
 </section>
 
 {% elif page == 'login.html' %}
-<section class="login-section"><div class="login-card"><div class="login-emblem">БС</div><span class="section-kicker">ПАНЕЛИ ИДОРАКУНӢ</span><h1>Воридшавии админ</h1><p>Барои идора кардани ҷадвал, хабарҳо ва эълонҳо ворид шавед.</p>{% if error %}<div class="form-error" role="alert">{{ error }}</div>{% endif %}<form method="post" action="/action/admin/login" class="form-stack"><label>Логин<input name="username" autocomplete="username" required></label><label>Рамз<input type="password" name="password" autocomplete="current-password" required></label><button class="button button-dark button-wide" type="submit">Ворид шудан <span>→</span></button></form><a class="back-link" href="/">← Бозгашт ба сомона</a></div></section>
+<section class="login-section"><div class="login-card"><div class="login-emblem">БС</div><span class="section-kicker">ПАНЕЛИ ИДОРАКУНӢ</span><h1>Воридшавии админ</h1><p>Барои идора кардани ҷадвал, хабарҳо ва эълонҳо ворид шавед.</p>{% if error %}<div class="form-error" role="alert">{{ error }}</div>{% endif %}<form method="post" action="/admin/login" class="form-stack"><label>Логин<input name="username" autocomplete="username" required></label><label>Рамз<input type="password" name="password" autocomplete="current-password" required></label><button class="button button-dark button-wide" type="submit">Ворид шудан <span>→</span></button></form><a class="back-link" href="/">← Бозгашт ба сомона</a></div></section>
 
 {% elif page == 'unified_login.html' %}
 <section class="login-section">
@@ -349,7 +349,7 @@
     </div>
     <div class="login-role-panel" data-login-panel="teacher">
       <p>Бо логин ва рамзе, ки аз админ гирифтаед, ворид шавед.</p>
-      <form method="post" action="/action/teachers/login" class="form-stack">
+      <form method="post" action="/teachers/login" class="form-stack">
         <label>Логин<input name="username" autocomplete="username" required></label>
         <label>Рамз<input type="password" name="password" autocomplete="current-password" required></label>
         <button class="button button-dark button-wide" type="submit">Ворид шудани омӯзгор <span>→</span></button>
@@ -357,7 +357,7 @@
     </div>
     <div class="login-role-panel" data-login-panel="admin" hidden>
       <p>Барои идора кардани ҷадвал, хабарҳо ва эълонҳо ворид шавед.</p>
-      <form method="post" action="/action/admin/login" class="form-stack">
+      <form method="post" action="/admin/login" class="form-stack">
         <label>Логин<input name="username" autocomplete="username" required></label>
         <label>Рамз<input type="password" name="password" autocomplete="current-password" required></label>
         <button class="button button-dark button-wide" type="submit">Ворид шудани админ <span>→</span></button>

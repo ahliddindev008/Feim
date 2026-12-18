@@ -466,7 +466,10 @@ async function navigateTo(href, addHistory) {
     pageMain.querySelectorAll('form[method="post"][action^="/"]').forEach((form) => {
       const action = new URL(form.action, window.location.origin);
       if (action.origin === window.location.origin) {
-        form.action = `/action${action.pathname}${action.search}`;
+        const pathname = action.pathname.startsWith("/action/")
+          ? action.pathname.slice("/action".length)
+          : action.pathname;
+        form.action = `/action${pathname}${action.search}`;
       }
     });
     appMain.innerHTML = pageMain.innerHTML;
