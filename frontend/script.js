@@ -257,19 +257,26 @@ if (languageSelect) {
   setLanguage(languageSelect.value);
 }
 
-document.querySelectorAll(".login-role-tab").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    const role = tab.dataset.loginRole;
-    document.querySelectorAll(".login-role-tab").forEach((item) => {
-      const active = item === tab;
-      item.classList.toggle("active", active);
-      item.setAttribute("aria-selected", String(active));
-    });
-    document.querySelectorAll(".login-role-panel").forEach((panel) => {
-      panel.hidden = panel.dataset.loginPanel !== role;
+function bindLoginRoleTabs(root = document) {
+  root.querySelectorAll(".login-role-tab").forEach((tab) => {
+    if (tab.dataset.roleTabBound === "true") return;
+    tab.dataset.roleTabBound = "true";
+    tab.addEventListener("click", () => {
+      const role = tab.dataset.loginRole;
+      const tabContainer = tab.closest(".login-card") || root;
+      tabContainer.querySelectorAll(".login-role-tab").forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+      tabContainer.querySelectorAll(".login-role-panel").forEach((panel) => {
+        panel.hidden = panel.dataset.loginPanel !== role;
+      });
     });
   });
-});
+}
+
+bindLoginRoleTabs();
 
 const themeButton = document.querySelector(".theme-toggle");
 const savedTheme = localStorage.getItem("faculty-theme");
@@ -465,6 +472,7 @@ async function navigateTo(href, addHistory) {
     appMain.innerHTML = pageMain.innerHTML;
     appMain.setAttribute("aria-busy", "false");
     bindLoginForms(appMain);
+    bindLoginRoleTabs(appMain);
     document.title = page.title || "Факултети соҳибкорӣ";
     setLanguage(localStorage.getItem("faculty-language") || "tg");
     if (target.hash) {
