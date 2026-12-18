@@ -479,7 +479,10 @@ async function navigateTo(href, addHistory) {
 }
 
 function bindLoginForms(root = appMain) {
-  root.querySelectorAll('form[action="/action/admin/login"], form[action="/action/teachers/login"]').forEach((form) => {
+  root.querySelectorAll(
+    'form[action="/action/admin/login"], form[action="/action/teachers/login"], '
+    + 'form[action="/admin/login"], form[action="/teachers/login"]'
+  ).forEach((form) => {
     if (form.dataset.asyncBound === "true") return;
     form.dataset.asyncBound = "true";
     form.addEventListener("submit", async (event) => {
