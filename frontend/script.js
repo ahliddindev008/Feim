@@ -1,5 +1,11 @@
 const BACKEND_URL = window.BACKEND_URL || "";
 
+function backendUrl(path) {
+  return path.startsWith("/posts/") || path.startsWith("/teachers/")
+    ? `/page${path}`
+    : path;
+}
+
 window.apiGet = async function apiGet(path) {
   let response;
   try {
@@ -76,7 +82,7 @@ async function loadHomeNews() {
 
       if (post.image_url) {
         const image = document.createElement("img");
-        image.src = post.image_url;
+        image.src = backendUrl(post.image_url);
         image.alt = "";
         card.append(image);
       } else {
@@ -134,26 +140,32 @@ async function loadHomeNews() {
 
 const translations = {
   tg: {
-    university: "Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон", home: "Асосӣ",
-    leadership: "Роҳбарият", specialties: "Ихтисосҳо", schedule: "Ҷадвали дарсҳо",
+    university: "Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон",
+    faculty_name: "Факултети соҳибкорӣ ва менеҷменти байналмилалӣ",
+    home: "Асосӣ", nav_menu: "Меню", nav_about: "Маълумоти умумӣ",
+    nav_learning: "Раванди таълим", nav_science: "Илм ва инноватсия",
+    nav_student_life: "Ҳаёти донишҷӯён",
+    leadership: "Роҳбарият", departments: "Кафедраҳо", specialties: "Ихтисосҳо", schedule: "Ҷадвали дарсҳо",
     exams: "Ҷадвали имтиҳонҳо", ratings: "Ҷадвали рейтинг", articles: "Мақолаҳои илмӣ",
+    teacher_portal: "Кабинети омӯзгор", admin_portal: "Панели идоракунӣ",
+    quick_links: "Дастрасии зуд", quick_schedule_text: "Дарсҳо аз рӯи гурӯҳ",
+    quick_exams_text: "Сана ва вақти имтиҳон", quick_ratings_text: "Натиҷаҳои донишҷӯён",
+    quick_specialties_text: "Самтҳои таҳсил",
+    home_eyebrow: "ФАКУЛТЕТИ СОҲИБКОРӢ ВА МЕНЕҶМЕНТИ БАЙНАЛМИЛАЛӢ",
+    home_title: "Соҳибкорӣ ва <span>менеҷменти байналмилалӣ</span>",
+    home_intro: "Ҷадвалҳо, маълумоти таълимӣ ва навгониҳои факултет — дар як ҷо.",
+    home_specialties_cta: "Дидани ихтисосҳо <span aria-hidden=\"true\">↗</span>",
+    home_schedule_cta: "Ҷадвали дарсҳо",
+    home_quick_kicker: "БАХШҲОИ АСОСӢ", home_stats_kicker: "МАЪЛУМОТИ ФАКУЛТЕТ",
+    home_stats_title: "Факултет дар рақамҳо",
+    home_stats_intro: "Нигоҳи кӯтоҳ ба ҷомеаи таълимӣ ва самтҳои асосии факултет.",
+    home_students_label: "донишҷӯ", home_teachers_label: "омӯзгор",
+    home_specialties_label: "ихтисос", home_degrees_label: "омӯзгор бо унвони илмӣ",
     exams_text: "Аввал ихтисосро интихоб кунед, баъд ҷадвалро бинед.",
     ratings_text: "Аввал ихтисосро интихоб кунед, баъд ҷадвалро бинед.",
     news: "Хабарҳо", announcements: "Эълонҳо", login: "Воридшавӣ",
     footer_note: "Омӯзиш. Рушд. Имкониятҳои нав.", contact: "Тамос",
     contact_details: "Маълумоти тамос", rights: "Ҳамаи ҳуқуқҳо ҳифз шудаанд",
-    hero_tag: "Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон",
-    hero_title: "Дониш имрӯз.<br><em>Имконият фардо.</em>",
-    hero_text: "Факултети соҳибкорӣ ва менеҷменти байналмилалӣ — макони дониш, ташаббус ва рушди пешвоёни оянда.",
-    explore_specialties: "Ихтисосҳоро бинед", meet_team: "Бо роҳбарият шинос шавед",
-    departments: "Кафедра", study_programs: "Ихтисос", opportunities: "Имконият",
-    discover: "КАШФ КУНЕД", choose_path: "Роҳи худро интихоб кунед",
-    discover_text: "Ҳамаи маълумоти муҳим барои донишҷӯён ва довталабон — дар як ҷо.",
-    leadership_text: "Бо дастаи роҳбарии факултет шинос шавед.",
-    specialties_text: "Самти таҳсил ва шавқи худро пайдо кунед.",
-    schedule_text: "Ҷадвали ҳафтаи тоқ ва ҷуфтро бинед.",
-    articles_text: "Мақолаҳои омӯзгорони факултетро хонед.",
-    announcements_text: "Огоҳӣ ва хабарҳои муҳимро пайгирӣ кунед.",
     latest_news: "НАВИГАРИҲО", all_news: "Ҳамаи хабарҳо", read_more: "Муфассал →",
     no_news: "Ҳоло хабар нашр нашудааст.", important: "МУҲИМ",
     stay_updated: "Аз эълонҳо бохабар бошед",
@@ -162,25 +174,31 @@ const translations = {
   },
   ru: {
     university: "Международный университет туризма и предпринимательства Таджикистана",
-    home: "Главная", leadership: "Руководство", specialties: "Специальности",
+    faculty_name: "Факультет предпринимательства и международного менеджмента",
+    home: "Главная", nav_menu: "Меню", nav_about: "Общая информация",
+    nav_learning: "Учебный процесс", nav_science: "Наука и инновации",
+    nav_student_life: "Студенческая жизнь",
+    leadership: "Руководство", departments: "Кафедры", specialties: "Специальности",
     schedule: "Расписание", exams: "Расписание экзаменов", ratings: "Расписание рейтинга", articles: "Научные статьи",
+    teacher_portal: "Кабинет преподавателя", admin_portal: "Панель администратора",
+    quick_links: "Быстрый доступ", quick_schedule_text: "Расписание по группам",
+    quick_exams_text: "Даты и время экзаменов", quick_ratings_text: "Результаты студентов",
+    quick_specialties_text: "Направления обучения",
+    home_eyebrow: "ФАКУЛЬТЕТ ПРЕДПРИНИМАТЕЛЬСТВА И МЕЖДУНАРОДНОГО МЕНЕДЖМЕНТА",
+    home_title: "Предпринимательство и <span>международный менеджмент</span>",
+    home_intro: "Расписания, учебная информация и новости факультета — в одном месте.",
+    home_specialties_cta: "Специальности <span aria-hidden=\"true\">↗</span>",
+    home_schedule_cta: "Расписание занятий",
+    home_quick_kicker: "ОСНОВНЫЕ РАЗДЕЛЫ", home_stats_kicker: "О ФАКУЛЬТЕТЕ",
+    home_stats_title: "Факультет в цифрах",
+    home_stats_intro: "Краткий обзор факультета и его образовательного сообщества.",
+    home_students_label: "студентов", home_teachers_label: "преподавателей",
+    home_specialties_label: "специальностей", home_degrees_label: "преподавателей с учёной степенью",
     exams_text: "Сначала выберите специальность, затем откройте расписание.",
     ratings_text: "Сначала выберите специальность, затем откройте расписание рейтинга.",
     news: "Новости", announcements: "Объявления", login: "Войти",
     footer_note: "Образование. Развитие. Новые возможности.", contact: "Контакты",
     contact_details: "Контактная информация", rights: "Все права защищены",
-    hero_tag: "Международный университет туризма и предпринимательства Таджикистана",
-    hero_title: "Знания сегодня.<br><em>Возможности завтра.</em>",
-    hero_text: "Факультет предпринимательства и международного менеджмента — пространство знаний, инициативы и развития будущих лидеров.",
-    explore_specialties: "Специальности", meet_team: "Познакомиться с руководством",
-    departments: "Кафедры", study_programs: "Специальности", opportunities: "Возможности",
-    discover: "ОТКРОЙТЕ", choose_path: "Выберите свой путь",
-    discover_text: "Вся важная информация для студентов и абитуриентов — в одном месте.",
-    leadership_text: "Познакомьтесь с руководством факультета.",
-    specialties_text: "Найдите направление обучения по интересам.",
-    schedule_text: "Смотрите расписание четной и нечетной недели.",
-    articles_text: "Читайте научные статьи преподавателей факультета.",
-    announcements_text: "Следите за важными объявлениями.",
     latest_news: "НОВОСТИ", all_news: "Все новости", read_more: "Подробнее →",
     no_news: "Новостей пока нет.", important: "ВАЖНО",
     stay_updated: "Будьте в курсе объявлений",
@@ -189,25 +207,31 @@ const translations = {
   },
   en: {
     university: "International University of Tourism and Entrepreneurship of Tajikistan",
-    home: "Home", leadership: "Leadership", specialties: "Specialties",
+    faculty_name: "Faculty of Entrepreneurship and International Management",
+    home: "Home", nav_menu: "Menu", nav_about: "General information",
+    nav_learning: "Learning", nav_science: "Science and innovation",
+    nav_student_life: "Student life",
+    leadership: "Leadership", departments: "Departments", specialties: "Specialties",
     schedule: "Class schedule", exams: "Exam schedule", ratings: "Rating schedule", articles: "Scientific articles",
+    teacher_portal: "Teacher portal", admin_portal: "Admin panel",
+    quick_links: "Quick access", quick_schedule_text: "Classes by study group",
+    quick_exams_text: "Exam dates and times", quick_ratings_text: "Student results",
+    quick_specialties_text: "Study programs",
+    home_eyebrow: "FACULTY OF ENTREPRENEURSHIP AND INTERNATIONAL MANAGEMENT",
+    home_title: "Entrepreneurship and <span>International Management</span>",
+    home_intro: "Schedules, academic information, and faculty news — all in one place.",
+    home_specialties_cta: "Explore specialties <span aria-hidden=\"true\">↗</span>",
+    home_schedule_cta: "Class schedule",
+    home_quick_kicker: "KEY SECTIONS", home_stats_kicker: "ABOUT THE FACULTY",
+    home_stats_title: "The faculty at a glance",
+    home_stats_intro: "A brief overview of the faculty and its academic community.",
+    home_students_label: "students", home_teachers_label: "faculty members",
+    home_specialties_label: "study programs", home_degrees_label: "faculty with academic degrees",
     exams_text: "Choose a specialty first, then open its schedule.",
     ratings_text: "Choose a specialty first, then open its rating schedule.",
     news: "News", announcements: "Announcements", login: "Admin sign in",
     footer_note: "Learn. Grow. Find new opportunities.", contact: "Contact",
     contact_details: "Contact details", rights: "All rights reserved",
-    hero_tag: "International University of Tourism and Entrepreneurship of Tajikistan",
-    hero_title: "Knowledge today.<br><em>Opportunity tomorrow.</em>",
-    hero_text: "The Faculty of Entrepreneurship and International Management is a place for knowledge, initiative, and tomorrow's leaders.",
-    explore_specialties: "Explore specialties", meet_team: "Meet our leadership",
-    departments: "Departments", study_programs: "Programs", opportunities: "Opportunities",
-    discover: "DISCOVER", choose_path: "Choose your path",
-    discover_text: "Essential information for students and applicants — all in one place.",
-    leadership_text: "Meet the faculty leadership team.",
-    specialties_text: "Find a study path that matches your interests.",
-    schedule_text: "View odd and even week schedules.",
-    articles_text: "Read scientific articles by faculty teachers.",
-    announcements_text: "Keep up with important notices.",
     latest_news: "LATEST UPDATES", all_news: "All news", read_more: "Read more →",
     no_news: "No news has been published yet.", important: "IMPORTANT",
     stay_updated: "Stay up to date",
@@ -319,4 +343,144 @@ document.querySelectorAll(".group-mode-picker").forEach((modeSelect) => {
 const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();
 
-loadHomeNews();
+const appMain = document.querySelector("main");
+const homeMarkup = appMain?.innerHTML;
+const homeTitle = document.title;
+let activePageRequest;
+
+function showPageLoading() {
+  appMain.innerHTML = '<section class="section container"><div class="empty-state" role="status"><span class="empty-icon">◌</span><p>Саҳифа бор шуда истодааст…</p><p>Лутфан интизор шавед.</p></div></section>';
+  appMain.setAttribute("aria-busy", "true");
+}
+
+function showPageError() {
+  const state = document.createElement("div");
+  state.className = "empty-state";
+  state.setAttribute("role", "alert");
+  const message = document.createElement("p");
+  message.textContent = "Сервер ҳоло ҷавоб намедиҳад. Лутфан аз нав кӯшиш кунед.";
+  const retry = document.createElement("button");
+  retry.className = "button button-dark";
+  retry.type = "button";
+  retry.textContent = "Аз нав кӯшиш кардан";
+  retry.addEventListener("click", () => {
+    navigateTo(window.location.href, false);
+  });
+  state.append(message, retry);
+  appMain.replaceChildren(state);
+  appMain.setAttribute("aria-busy", "false");
+}
+
+async function fetchPage(path, signal) {
+  let lastError;
+  for (let attempt = 0; attempt < 10; attempt += 1) {
+    if (signal.aborted) throw signal.reason;
+    try {
+      const response = await fetch(`/page${path}`, {
+        credentials: "include",
+        headers: { Accept: "text/html" },
+        cache: "no-store",
+        signal,
+      });
+      if (response.status >= 400 && response.status < 500) {
+        throw new Error(`Page request failed: ${response.status}`);
+      }
+      if (response.ok && response.headers.get("content-type")?.includes("text/html")) {
+        const html = await response.text();
+        const page = new DOMParser().parseFromString(html, "text/html");
+        const pageMain = page.querySelector("main");
+        if (pageMain && page.querySelector(".site-header")) return page;
+        lastError = new Error("The server returned a page that is not ready.");
+      } else {
+        lastError = new Error(`Page request failed: ${response.status}`);
+      }
+    } catch (error) {
+      if (signal.aborted) throw error;
+      if (error.message.startsWith("Page request failed: 4")) throw error;
+      lastError = error;
+    }
+    if (attempt < 9) {
+      await new Promise((resolve) => setTimeout(resolve, Math.min(1000 * 2 ** attempt, 12000)));
+    }
+  }
+  throw lastError || new Error("The server did not return a page.");
+}
+
+async function navigateTo(href, addHistory) {
+  const target = new URL(href, window.location.origin);
+  if (target.origin !== window.location.origin || !appMain) return;
+  const destination = `${target.pathname}${target.search}${target.hash}`;
+  if (addHistory) window.history.pushState({}, "", destination);
+  activePageRequest?.abort();
+
+  if (target.pathname === "/") {
+    appMain.innerHTML = homeMarkup;
+    appMain.setAttribute("aria-busy", "false");
+    document.title = homeTitle;
+    document.body.classList.remove("menu-open");
+    window.scrollTo(0, 0);
+    loadHomeNews();
+    return;
+  }
+
+  const controller = new AbortController();
+  activePageRequest = controller;
+  showPageLoading();
+  document.body.classList.remove("menu-open");
+
+  try {
+    const page = await fetchPage(`${target.pathname}${target.search}`, controller.signal);
+    if (controller.signal.aborted) return;
+    const pageMain = page.querySelector("main");
+    pageMain.querySelectorAll('img[src^="/posts/"], img[src^="/teachers/"]').forEach((image) => {
+      image.src = backendUrl(image.getAttribute("src"));
+    });
+    pageMain.querySelectorAll('form[method="post"][action^="/"]').forEach((form) => {
+      const action = new URL(form.action, window.location.origin);
+      if (action.origin === window.location.origin) {
+        form.action = `/action${action.pathname}${action.search}`;
+      }
+    });
+    appMain.innerHTML = pageMain.innerHTML;
+    appMain.setAttribute("aria-busy", "false");
+    document.title = page.title || "Факултети соҳибкорӣ";
+    setLanguage(localStorage.getItem("faculty-language") || "tg");
+    if (target.hash) {
+      document.querySelector(target.hash)?.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  } catch (error) {
+    if (controller.signal.aborted) return;
+    showPageError();
+  }
+}
+
+if (appMain && homeMarkup !== undefined) {
+  document.addEventListener("click", (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) return;
+    const link = event.target.closest("a[href]");
+    if (!link || link.target || link.hasAttribute("download")) return;
+    const target = new URL(link.href, window.location.origin);
+    if (
+      target.origin !== window.location.origin ||
+      (target.pathname === window.location.pathname && target.search === window.location.search)
+    ) return;
+    event.preventDefault();
+    navigateTo(target.href, true);
+  });
+  window.addEventListener("popstate", () => navigateTo(window.location.href, false));
+
+  if (window.location.pathname === "/") {
+    loadHomeNews();
+  } else {
+    navigateTo(window.location.href, false);
+  }
+}

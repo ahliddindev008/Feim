@@ -14,6 +14,18 @@
   force = true
 
 [[redirects]]
+  from = "/page/*"
+  to = "https://feim-l041.onrender.com/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/action/*"
+  to = "https://feim-l041.onrender.com/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/static/*"
   to = "/:splat"
   status = 200
@@ -21,109 +33,115 @@
 
 [[redirects]]
   from = "/leadership"
-  to = "https://feim-l041.onrender.com/leadership"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/leadership/*"
-  to = "https://feim-l041.onrender.com/leadership/:splat"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/specialties"
-  to = "https://feim-l041.onrender.com/specialties"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/specialties/*"
-  to = "https://feim-l041.onrender.com/specialties/:splat"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/specialty/*"
-  to = "https://feim-l041.onrender.com/specialty/:splat"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/schedule"
-  to = "https://feim-l041.onrender.com/schedule"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/schedule/*"
-  to = "https://feim-l041.onrender.com/schedule/:splat"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/news"
-  to = "https://feim-l041.onrender.com/news"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/articles"
-  to = "https://feim-l041.onrender.com/articles"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/announcements"
-  to = "https://feim-l041.onrender.com/announcements"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/exams"
-  to = "https://feim-l041.onrender.com/exams"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/exams/*"
-  to = "https://feim-l041.onrender.com/exams/:splat"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/ratings"
-  to = "https://feim-l041.onrender.com/ratings"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/ratings/*"
-  to = "https://feim-l041.onrender.com/ratings/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/posts/*"
-  to = "https://feim-l041.onrender.com/posts/:splat"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/admin"
-  to = "https://feim-l041.onrender.com/admin"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/admin/*"
-  to = "https://feim-l041.onrender.com/admin/:splat"
+  to = "/home.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/teachers"
+  to = "/home.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/teachers/*"
-  to = "https://feim-l041.onrender.com/teachers/:splat"
+  to = "/home.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/posts/*"
+  to = "/home.html"
   status = 200
   force = true
 

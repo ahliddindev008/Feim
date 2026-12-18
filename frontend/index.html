@@ -4,55 +4,68 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7fb">
-  <title>{% if page == 'admin.html' %}Панели идоракунӣ · Факултет
-{% elif page == 'departments.html' %}{{ page_title }} · Факултет
-{% elif page == 'home.html' %}Асосӣ · Факултети соҳибкорӣ
-{% elif page == 'exam_schedules.html' %}{{ page_title }} · Факултет
-{% elif page == 'exam_specialties.html' %}{{ page_title }} · Факултет
-{% elif page == 'teacher_login.html' %}Воридшавии омӯзгор · Факултет
-{% elif page == 'teacher_dashboard.html' %}Панели омӯзгор · Факултет
-{% elif page == 'leadership.html' %}Роҳбарият · Факултет
-{% elif page == 'login.html' %}Воридшавии админ · Факултет
-{% elif page == 'person.html' %}{{ person.name }} · Роҳбарият
-{% elif page == 'post_detail.html' %}{{ post.title }} · Факултет
-{% elif page == 'posts.html' %}{{ page_title }} · Факултет
-{% elif page == 'schedule_detail.html' %}{{ week_title }} · {{ group_label }}
-{% elif page == 'specialties.html' %}{{ department.name }} · Ихтисосҳо
-{% elif page == 'specialty.html' %}{{ specialty.name }} · Факултет
-{% elif page == 'weeks.html' %}Гурӯҳи {{ group_name }} · Ҷадвал
-{% else %}Факултети соҳибкорӣ ва менеҷменти байналмилалӣ{% endif %}</title>
-  <link rel="stylesheet" href="/static/style.css?v=7">
+  <title>Факултети соҳибкорӣ ва менечменти байналмилалии Донигоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон</title>
+  <link rel="stylesheet" href="/static/style.css?v=11">
   <script src="/static/config.js?v=3"></script>
-  <script defer src="/static/script.js?v=3"></script>
+  <script defer src="/static/script.js?v=7"></script>
 </head>
 <body>
-  <div class="topline"><div class="container topline-inner"><span data-i18n="university">Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон</span><a href="mailto:info@iutet.tj">info@iutet.tj</a></div></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
-        <img class="brand-mark" src="/static/images/факултет.jpg" alt="Нишони факултет">
-        <span class="brand-copy"><strong>СОҲИБКОРӢ</strong><small>ВА МЕНЕҶМЕНТИ БАЙНАЛМИЛАЛӢ</small></span>
+        <img class="brand-mark" src="/static/images/донишгох.jpg" alt="Нишони донишгоҳ">
+        <span class="brand-copy"><strong data-i18n="university">Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон</strong><small data-i18n="faculty_name">Факултети соҳибкорӣ ва менеҷменти байналмилалӣ</small></span>
       </a>
-      <button class="menu-toggle" type="button" aria-label="Кушодани меню" aria-expanded="false">☰</button>
-      <nav class="main-nav" aria-label="Менюи асосӣ">
-        <a href="/" data-i18n="home">Асосӣ</a>
-        <a href="/leadership" data-i18n="leadership">Роҳбарият</a>
-        <a href="/specialties" data-i18n="specialties">Ихтисосҳо</a>
-        <a href="/schedule" data-i18n="schedule">Ҷадвали дарсҳо</a>
-        <a href="/exams" data-i18n="exams">Ҷадвали имтиҳонҳо</a>
-        <a href="/ratings" data-i18n="ratings">Ҷадвали рейтинг</a>
-        <a href="/articles" data-i18n="articles">Мақолаҳои илмӣ</a>
-        <a href="/news" data-i18n="news">Хабарҳо</a>
-        <a href="/announcements" data-i18n="announcements">Эълонҳо</a>
-      </nav>
       <div class="header-tools">
         <label class="sr-only" for="language-select">Забон</label>
         <select id="language-select" class="language-select" aria-label="Интихоби забон">
           <option value="tg">ТҶ</option><option value="ru">РУ</option><option value="en">EN</option>
         </select>
         <button class="theme-toggle" type="button" aria-label="Иваз кардани реҷаи ранг"><span class="theme-icon">☾</span></button>
-        <a class="login-link teacher-login-link" href="/teachers/login">Омӯзгор</a>
-        <a class="login-link" href="/admin/login" data-i18n="login">Воридшавӣ</a>
+        <details class="access-menu">
+          <summary class="login-link"><span data-i18n="login">Воридшавӣ</span><span class="access-menu-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="access-menu-options">
+            <a href="/teachers/login" data-i18n="teacher_portal">Кабинети омӯзгор</a>
+            <a href="/admin/login" data-i18n="admin_portal">Панели идоракунӣ</a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="main-nav-band">
+      <div class="container main-nav-inner">
+        <button class="menu-toggle" type="button" aria-label="Кушодани меню" aria-expanded="false"><span aria-hidden="true">☰</span><span data-i18n="nav_menu">Меню</span></button>
+        <nav class="main-nav" aria-label="Менюи асосӣ">
+          <a href="/" data-i18n="home">Асосӣ</a>
+          <details class="nav-group">
+            <summary><span data-i18n="nav_about">Маълумоти умумӣ</span><span aria-hidden="true">⌄</span></summary>
+            <div class="nav-submenu">
+              <a href="/leadership" data-i18n="leadership">Роҳбарият</a>
+              <a href="/departments" data-i18n="departments">Кафедраҳо</a>
+              <a href="/specialties" data-i18n="specialties">Ихтисосҳо</a>
+            </div>
+          </details>
+          <details class="nav-group">
+            <summary><span data-i18n="nav_learning">Раванди таълим</span><span aria-hidden="true">⌄</span></summary>
+            <div class="nav-submenu">
+              <a href="/schedule" data-i18n="schedule">Ҷадвали дарсҳо</a>
+              <a href="/exams" data-i18n="exams">Ҷадвали имтиҳонҳо</a>
+              <a href="/ratings" data-i18n="ratings">Ҷадвали рейтинг</a>
+            </div>
+          </details>
+          <details class="nav-group">
+            <summary><span data-i18n="nav_science">Илм ва инноватсия</span><span aria-hidden="true">⌄</span></summary>
+            <div class="nav-submenu">
+              <a href="/articles" data-i18n="articles">Мақолаҳои илмӣ</a>
+              <a href="/news" data-i18n="news">Хабарҳо</a>
+            </div>
+          </details>
+          <details class="nav-group">
+            <summary><span data-i18n="nav_student_life">Ҳаёти донишҷӯён</span><span aria-hidden="true">⌄</span></summary>
+            <div class="nav-submenu">
+              <a href="/announcements" data-i18n="announcements">Эълонҳо</a>
+            </div>
+          </details>
+        </nav>
       </div>
     </div>
   </header>
@@ -201,44 +214,43 @@
 </section>
 
 {% elif page == 'home.html' %}
-<section class="hero">
-  <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
-  <div class="container hero-layout">
-    <div class="hero-copy">
-      <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero_tag">Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон</span></span>
-      <h1 data-i18n="hero_title">Дониш имрӯз.<br><em>Имконият фардо.</em></h1>
-      <p data-i18n="hero_text">Факултети соҳибкорӣ ва менеҷменти байналмилалӣ — макони дониш, ташаббус ва рушди пешвоёни оянда.</p>
-      <div class="hero-actions"><a class="button button-light" href="/specialties" data-i18n="explore_specialties">Ихтисосҳоро бинед <span>↗</span></a><a class="text-link light-link" href="/leadership" data-i18n="meet_team">Бо роҳбарият шинос шавед <span>→</span></a></div>
-      <div class="hero-stats"><div><strong>03</strong><span data-i18n="departments">Кафедра</span></div><div><strong>{{ faculty.specialties_count }}</strong><span data-i18n="study_programs">Ихтисос</span></div><div><strong>{{ faculty.students_count }}</strong><span>Донишҷӯ</span></div></div>
+<section class="quick-links-section container" aria-labelledby="quick-links-title">
+  <div class="quick-links-heading"><span class="section-kicker" data-i18n="home_quick_kicker">ДАСТРАСИИ ЗУД</span><h2 id="quick-links-title" data-i18n="quick_links">Дастрасии зуд</h2></div>
+  <div class="quick-links-grid">
+    <a class="quick-link-card" href="/schedule"><img class="quick-link-image" src="/static/images/quick-schedule.svg" alt=""><span class="quick-link-copy"><strong data-i18n="schedule">Ҷадвали дарсҳо</strong><small data-i18n="quick_schedule_text">Дарсҳо аз рӯи гурӯҳ</small></span><span class="quick-link-arrow" aria-hidden="true">↗</span></a>
+    <a class="quick-link-card" href="/exams"><img class="quick-link-image" src="/static/images/quick-exams.svg" alt=""><span class="quick-link-copy"><strong data-i18n="exams">Ҷадвали имтиҳонҳо</strong><small data-i18n="quick_exams_text">Сана ва вақти имтиҳон</small></span><span class="quick-link-arrow" aria-hidden="true">↗</span></a>
+    <a class="quick-link-card" href="/ratings"><img class="quick-link-image" src="/static/images/quick-ratings.svg" alt=""><span class="quick-link-copy"><strong data-i18n="ratings">Ҷадвали рейтинг</strong><small data-i18n="quick_ratings_text">Натиҷаҳои донишҷӯён</small></span><span class="quick-link-arrow" aria-hidden="true">↗</span></a>
+    <a class="quick-link-card" href="/specialties"><img class="quick-link-image" src="/static/images/quick-specialties.svg" alt=""><span class="quick-link-copy"><strong data-i18n="specialties">Ихтисосҳо</strong><small data-i18n="quick_specialties_text">Самтҳои таҳсил</small></span><span class="quick-link-arrow" aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<section class="home-hero container" aria-labelledby="home-title">
+  <div class="home-hero-copy">
+    <p class="home-eyebrow"><span aria-hidden="true"></span><span data-i18n="home_eyebrow">ФАКУЛТЕТИ СОҲИБКОРӢ ВА МЕНЕҶМЕНТИ БАЙНАЛМИЛАЛӢ</span></p>
+    <h1 id="home-title" data-i18n="home_title">Соҳибкорӣ ва <span>менеҷменти байналмилалӣ</span></h1>
+    <p class="home-intro" data-i18n="home_intro">Ҷадвалҳо, маълумоти таълимӣ ва навгониҳои факултет — дар як ҷо.</p>
+    <div class="home-hero-actions">
+      <a class="button button-dark" href="/specialties" data-i18n="home_specialties_cta">Дидани ихтисосҳо <span aria-hidden="true">↗</span></a>
+      <a class="home-secondary-link" href="/schedule"><span class="home-secondary-icon" aria-hidden="true">◷</span><span data-i18n="home_schedule_cta">Ҷадвали дарсҳо</span></a>
     </div>
   </div>
-  <div class="hero-bottom-line"></div>
+  <figure class="home-hero-visual">
+    <img src="/static/images/донишгоҳ.jpg" alt="Бинои Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон">
+  </figure>
 </section>
-<section class="section container intro-section">
-  <div class="section-heading"><div><span class="section-kicker">МАЪЛУМОТИ ФАКУЛТЕТ</span><h2>Факултет дар рақамҳо</h2></div></div>
-  <div class="faculty-photo-banner">
-    <img src="/static/images/донишгоҳ.jpg" alt="Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон">
+<section class="home-stats-section container" aria-labelledby="home-stats-title">
+  <div class="home-stats-heading">
+    <div><span class="section-kicker" data-i18n="home_stats_kicker">МАЪЛУМОТИ ФАКУЛТЕТ</span><h2 id="home-stats-title" data-i18n="home_stats_title">Факултет дар рақамҳо</h2></div>
+    <p data-i18n="home_stats_intro">Нигоҳи кӯтоҳ ба ҷомеаи таълимӣ ва самтҳои асосии факултет.</p>
   </div>
-  <p class="faculty-foundation">{{ faculty.foundation_decision }} дар заминаи Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон ташкил гардидааст.</p>
-  <div class="feature-grid">
-    <article class="feature-card"><span class="feature-icon icon-purple">▦</span><span class="feature-number">01</span><h3>{{ faculty.students_count }} донишҷӯ</h3><p>{{ faculty.girls_count }} духтар ва {{ faculty.boys_count }} писар. Аз онҳо {{ faculty.free_students_count }} нафар ройгон ва {{ faculty.contract_students_count }} нафар шартномавӣ ҳастанд.</p></article>
-    <article class="feature-card"><span class="feature-icon icon-orange">◉</span><span class="feature-number">02</span><h3>{{ faculty.teachers_count }} омӯзгор</h3><p>{{ faculty.main_teachers_count }} нафар омӯзгори асосӣ ({{ faculty.main_teachers_percent }}%) ва {{ faculty.associate_teachers_count }} нафар омӯзгори ҳамкор ({{ faculty.associate_teachers_percent }}%). Ҳамагӣ {{ faculty.academic_degree_teachers_count }} нафар унвонҳои илмӣ доранд.</p></article>
-    <article class="feature-card"><span class="feature-icon icon-green">⌘</span><span class="feature-number">03</span><h3>{{ faculty.specialties_count }} ихтисос</h3><p>Таҷрибаи таълимӣ бо забони {{ faculty.study_languages }} ва фарогирии дараҷаҳои академӣ дар гурӯҳҳои таҳсил.</p></article>
-    <article class="feature-card"><span class="feature-icon icon-blue">✦</span><span class="feature-number">04</span><h3>Таълим ва илм</h3><p>Факултет фаъолияти таълимӣ, методӣ ва илмиро бо иштироки 51 нафар омӯзгор пеш мебарад.</p></article>
+  <div class="home-stats-grid">
+    <article class="home-stat-card"><span class="home-stat-value">{{ faculty.students_count }}</span><strong data-i18n="home_students_label">Донишҷӯ</strong><small>{{ faculty.girls_count }} духтар · {{ faculty.boys_count }} писар<br>{{ faculty.free_students_count }} ройгон · {{ faculty.contract_students_count }} шартномавӣ</small></article>
+    <article class="home-stat-card"><span class="home-stat-value">{{ faculty.teachers_count }}</span><strong data-i18n="home_teachers_label">Омӯзгор</strong><small>{{ faculty.main_teachers_count }} асосӣ ({{ faculty.main_teachers_percent }}%) · {{ faculty.associate_teachers_count }} ҳамкор ({{ faculty.associate_teachers_percent }}%)</small></article>
+    <article class="home-stat-card"><span class="home-stat-value">{{ faculty.specialties_count }}</span><strong data-i18n="home_specialties_label">Ихтисос</strong><small>Забони таҳсил: {{ faculty.study_languages }}</small></article>
+    <article class="home-stat-card"><span class="home-stat-value">{{ faculty.academic_degree_teachers_count }}</span><strong data-i18n="home_degrees_label">Унвони илмӣ</strong><small>Омӯзгорони дорои дараҷаи илмӣ</small></article>
   </div>
+  <p class="home-foundation-note">{{ faculty.foundation_decision }} дар заминаи Донишгоҳи байналмилалии сайёҳӣ ва соҳибкории Тоҷикистон ташкил гардидааст.</p>
 </section>
-<section class="section container intro-section">
-  <div class="section-heading"><div><span class="section-kicker" data-i18n="discover">КАШФ КУНЕД</span><h2 data-i18n="choose_path">Роҳи худро интихоб кунед</h2></div><p data-i18n="discover_text">Ҳамаи маълумоти муҳим барои донишҷӯён ва довталабон — дар як ҷо.</p></div>
-  <div class="feature-grid">
-    <a class="feature-card" href="/leadership"><span class="feature-icon icon-purple">✦</span><span class="feature-number">01</span><h3 data-i18n="leadership">Роҳбарият</h3><p data-i18n="leadership_text">Бо дастаи роҳбарии факултет шинос шавед.</p><span class="card-arrow">↗</span></a>
-    <a class="feature-card" href="/specialties"><span class="feature-icon icon-orange">⌘</span><span class="feature-number">02</span><h3 data-i18n="specialties">Ихтисосҳо</h3><p data-i18n="specialties_text">Самти таҳсил ва шавқи худро пайдо кунед.</p><span class="card-arrow">↗</span></a>
-    <a class="feature-card" href="/schedule"><span class="feature-icon icon-green">◷</span><span class="feature-number">03</span><h3 data-i18n="schedule">Ҷадвали дарсҳо</h3><p data-i18n="schedule_text">Ҷадвали ҳафтаи тоқ ва ҷуфтро бинед.</p><span class="card-arrow">↗</span></a>
-    <a class="feature-card" href="/announcements"><span class="feature-icon icon-blue">↗</span><span class="feature-number">04</span><h3 data-i18n="announcements">Эълонҳо</h3><p data-i18n="announcements_text">Огоҳӣ ва хабарҳои муҳимро пайгирӣ кунед.</p><span class="card-arrow">↗</span></a>
-    <a class="feature-card" href="/exams"><span class="feature-icon icon-orange">◷</span><span class="feature-number">05</span><h3 data-i18n="exams">Ҷадвали имтиҳонҳо</h3><p data-i18n="exams_text">Аввал ихтисосро интихоб кунед, баъд ҷадвалро бинед.</p><span class="card-arrow">↗</span></a>
-    <a class="feature-card" href="/ratings"><span class="feature-icon icon-green">▤</span><span class="feature-number">06</span><h3 data-i18n="ratings">Ҷадвали рейтинг</h3><p data-i18n="ratings_text">Аввал ихтисосро интихоб кунед, баъд ҷадвалро бинед.</p><span class="card-arrow">↗</span></a>
-    <a class="feature-card" href="/articles"><span class="feature-icon icon-purple">✎</span><span class="feature-number">07</span><h3 data-i18n="articles">Мақолаҳои илмӣ</h3><p data-i18n="articles_text">Мақолаҳои омӯзгорони факултетро хонед.</p><span class="card-arrow">↗</span></a>
-  </div>
-</section>
+
 <section class="section news-band"><div class="container"><div class="section-heading"><div><span class="section-kicker" data-i18n="latest_news">НАВИГАРИҲО</span><h2 data-i18n="news">Хабарҳо</h2></div><a class="text-link" href="/news" data-i18n="all_news">Ҳамаи хабарҳо <span>→</span></a></div>
   {% if news %}<div class="post-grid">{% for post in news %}<a class="post-card" href="/posts/{{ post.id }}">{% if post.image_url %}<img src="{{ post.image_url }}" alt="">{% else %}<div class="post-placeholder"><span>NEWS / {{ "%02d"|format(loop.index) }}</span><b>Ф</b></div>{% endif %}<div class="post-card-copy"><small>{{ post.created_at }}</small><h3>{{ post.title }}</h3>{% if post.summary %}<p class="post-summary">{{ post.summary }}</p>{% endif %}<span class="read-more" data-i18n="read_more">Муфассал →</span></div></a>{% endfor %}</div>{% else %}<div class="empty-state"><span class="empty-icon">✳</span><p data-i18n="no_news">Ҳоло хабар нашр нашудааст.</p></div>{% endif %}
 </div></section>
@@ -294,16 +306,22 @@
 {% if person.profile %}
 <main class="container section dean-profile">
   <section class="dean-intro">
-    <div class="dean-photo"><img src="/static/images/{{ person.image }}" alt="{{ person.name }}"></div>
+    <div class="dean-photo">{% if person.image %}<img src="/static/images/{{ person.image }}" alt="{{ person.name }}">{% else %}<div class="dean-photo-placeholder" aria-hidden="true">{{ person.initials }}</div>{% endif %}</div>
     <div class="dean-intro-copy"><span class="section-kicker">ШИНОСОӢ БО РОҲБАР</span><h2>{{ person.name }}</h2><p class="dean-role">{{ person.role }}</p><p>{{ person.details }}</p>
-      <div class="dean-credentials"><span>Доктори илмҳои иқтисодӣ</span><span>Дотсент</span><span>Декан · аз соли 2026</span></div>
+      <div class="dean-credentials">{% for credential in person.profile.credentials %}<span>{{ credential }}</span>{% endfor %}</div>
       <div class="dean-intro-facts">
         <article><span>Соли таваллуд</span><strong>{{ person.profile.birth_date }}</strong></article>
         <article><span>Ҷои таваллуд</span><strong>{{ person.profile.birthplace }}</strong></article>
         <article><span>Ихтисос</span><strong>{{ person.profile.specialty }}</strong></article>
         <article class="dean-intro-fact-wide"><span>Таҳсилот</span><strong>{{ person.profile.education }}</strong></article>
       </div>
-      <div class="dean-contact"><a href="tel:{{ person.profile.phone|replace(' ', '')|replace('(', '')|replace(')', '') }}">☎ {{ person.profile.phone }}</a><a href="mailto:{{ person.profile.email }}">✉ {{ person.profile.email }}</a></div>
+      {% if person.profile.phones or person.profile.phone or person.profile.email %}
+      <div class="dean-contact">
+        {% for phone in person.profile.phones|default([]) %}<a href="tel:{{ phone|replace(' ', '')|replace('(', '')|replace(')', '')|replace('-', '') }}">☎ {{ phone }}</a>{% endfor %}
+        {% if not person.profile.phones and person.profile.phone %}<a href="tel:{{ person.profile.phone|replace(' ', '')|replace('(', '')|replace(')', '')|replace('-', '') }}">☎ {{ person.profile.phone }}</a>{% endif %}
+        {% if person.profile.email %}<a href="mailto:{{ person.profile.email }}">✉ {{ person.profile.email }}</a>{% endif %}
+      </div>
+      {% endif %}
     </div>
   </section>
 
@@ -315,24 +333,28 @@
       <article><span>Забонҳои хориҷӣ</span><strong>{{ person.profile.languages|join(", ") }}</strong></article>
       <article><span>Вакили Маҷлиси вакилони халқ</span><strong>{{ person.profile.deputy_status }}</strong></article>
       <article><span>Ҳизбият</span><strong>{{ person.profile.party_membership }}</strong></article>
+      {% if person.profile.government_awards is defined %}<article><span>Мукофотҳои давлатӣ</span><strong>{{ person.profile.government_awards }}</strong></article>{% endif %}
       <article><span>Вазъи оилавӣ</span><strong>{{ person.profile.family_status }}</strong></article>
       <article class="dean-fact-wide"><span>Суроға</span><strong>{{ person.profile.address }}</strong></article>
     </div>
   </section>
 
-  <section class="dean-section dean-two-column">
+  <section class="dean-section{% if person.profile.elibrary_url %} dean-two-column{% endif %}">
     <div class="dean-subsection"><div class="dean-section-heading"><span class="section-kicker">ДАСТОВАРДҲО</span><h2>Мукофотҳо</h2></div>
       <ul class="dean-awards">{% for award in person.profile.awards %}<li><span>✦</span><p>{{ award }}</p></li>{% endfor %}</ul>
     </div>
+    {% if person.profile.elibrary_url %}
     <div class="dean-subsection dean-research"><div class="dean-section-heading"><span class="section-kicker">ФАЪОЛИЯТИ ИЛМӢ</span><h2>Корҳои илмӣ</h2></div>
       <p>Рӯйхати корҳои илмӣ ва нашрияҳо дар eLibrary.</p><a class="button button-dark" href="{{ person.profile.elibrary_url }}" target="_blank" rel="noopener noreferrer">Дидан дар eLibrary ↗</a>
     </div>
+    {% endif %}
   </section>
 
   <section class="dean-section">
     <div class="dean-section-heading"><span class="section-kicker">ТАҶРИБАИ КАСБӢ</span><h2>Кор ва фаъолияти собиқа</h2></div>
     <div class="dean-career-grid">{% for item in person.profile.experience %}<article class="dean-career-card"><span class="dean-career-date">{{ item.dates }}</span><p>{{ item.position }}</p></article>{% endfor %}</div>
   </section>
+  {% if person.profile.verified_by %}<p class="dean-source">Маълумотнома: {{ person.profile.verified_by }}.</p>{% endif %}
   <a class="back-link" href="/leadership">← Бозгашт ба роҳбарият</a>
 </main>
 {% else %}

@@ -23,7 +23,7 @@ DEPARTMENTS = [
     {
         "slug": "economics",
         "name": "Кафедраи назарияи иқтисодӣ",
-        "description": "Назарияи иқтисodӣ, иқтиссодӣ",
+        "description": "Назарияи иқтисодӣ ва иқтисодиёти корхона.",
         "specialties": [
             {
                 "slug": "economic-theory",
@@ -32,7 +32,12 @@ DEPARTMENTS = [
                 "code": "1-250101",
                 "groups": "2 гурӯҳ",
                 "forms": [
-                    {"name": "Рӯзона", "free_seats": None, "paid_seats": None, "contract_fee_tjs": None},
+                    {
+                        "name": "Рӯзона",
+                        "free_seats": 7,
+                        "paid_seats": 19,
+                        "contract_fee_tjs": 3500,
+                    },
                 ],
             },
             {
@@ -42,7 +47,12 @@ DEPARTMENTS = [
                 "code": "1-25010705",
                 "groups": "1 гурӯҳ",
                 "forms": [
-                    {"name": "Рӯзона", "free_seats": None, "paid_seats": None, "contract_fee_tjs": None},
+                    {
+                        "name": "Рӯзона",
+                        "free_seats": 5,
+                        "paid_seats": 20,
+                        "contract_fee_tjs": 4000,
+                    },
                 ],
             },
             {
@@ -52,7 +62,12 @@ DEPARTMENTS = [
                 "code": "1-25010711",
                 "groups": "4 гурӯҳ",
                 "forms": [
-                    {"name": "Рӯзона", "free_seats": None, "paid_seats": None, "contract_fee_tjs": None},
+                    {
+                        "name": "Рӯзона",
+                        "free_seats": 5,
+                        "paid_seats": 20,
+                        "contract_fee_tjs": 4403,
+                    },
                 ],
             },
             {
@@ -62,7 +77,12 @@ DEPARTMENTS = [
                 "code": "1-25010731",
                 "groups": "3 гурӯҳ",
                 "forms": [
-                    {"name": "Рӯзона", "free_seats": None, "paid_seats": None, "contract_fee_tjs": None},
+                    {
+                        "name": "Рӯзона",
+                        "free_seats": 5,
+                        "paid_seats": 20,
+                        "contract_fee_tjs": 3500,
+                    },
                 ],
             },
         ],
@@ -79,7 +99,12 @@ DEPARTMENTS = [
                 "code": "1-260202",
                 "groups": "6 гурӯҳ",
                 "forms": [
-                    {"name": "Рӯзона", "free_seats": None, "paid_seats": None, "contract_fee_tjs": None},
+                    {
+                        "name": "Рӯзона",
+                        "free_seats": 5,
+                        "paid_seats": 45,
+                        "contract_fee_tjs": 4865,
+                    },
                 ],
             },
             {
@@ -89,7 +114,12 @@ DEPARTMENTS = [
                 "code": "1-26020202",
                 "groups": "2 гурӯҳ",
                 "forms": [
-                    {"name": "Рӯзона", "free_seats": None, "paid_seats": None, "contract_fee_tjs": None},
+                    {
+                        "name": "Рӯзона",
+                        "free_seats": 5,
+                        "paid_seats": 20,
+                        "contract_fee_tjs": 5411,
+                    },
                 ],
             },
             {
@@ -99,7 +129,11 @@ DEPARTMENTS = [
                 "code": "1-260203",
                 "groups": "2 гурӯҳ",
                 "forms": [
-                    {"name": "Рӯзона", "free_seats": None, "paid_seats": None, "contract_fee_tjs": None},
+                    {"name": "Рӯзона",
+                        "free_seats": 5,
+                        "paid_seats": 45,
+                        "contract_fee_tjs": 5113,
+                    },
                 ],
             },
             {
@@ -109,14 +143,19 @@ DEPARTMENTS = [
                 "code": "1-26020203",
                 "groups": "1 гурӯҳ",
                 "forms": [
-                    {"name": "Рӯзона", "free_seats": None, "paid_seats": None, "contract_fee_tjs": None},
+                    {
+                        "name": "Рӯзона",
+                        "free_seats": 5,
+                        "paid_seats": 20,
+                        "contract_fee_tjs": 4546,
+                    },
                 ],
             },
         ],
     },
     {
         "slug": "production",
-        "name": "Кафедраи Соҳибкори ва иқтисодиёти соҳавӣ",
+        "name": "Кафедраи Соҳибкорӣ ва иқтисодиёти соҳавӣ",
         "description": "Ташкили истеҳсолот дар соҳаҳои энергетика, саноати сабук ва хӯрокворӣ.",
         "specialties": [
             {
@@ -126,7 +165,12 @@ DEPARTMENTS = [
                 "code": "1-27010110",
                 "groups": "4 гурӯҳ",
                 "forms": [
-                    {"name": "Рӯзона", "free_seats": None, "paid_seats": None, "contract_fee_tjs": None},
+                    {
+                        "name": "Рӯзона",
+                        "free_seats": 6,
+                        "paid_seats": 19,
+                        "contract_fee_tjs": 4000,
+                    },
                 ],
             },
             {
@@ -136,7 +180,12 @@ DEPARTMENTS = [
                 "code": "1-27010116",
                 "groups": "1 гурӯҳ",
                 "forms": [
-                    {"name": "Рӯзона", "free_seats": None, "paid_seats": None, "contract_fee_tjs": None},
+                    {
+                        "name": "Рӯзона",
+                        "free_seats": 6,
+                        "paid_seats": 19,
+                        "contract_fee_tjs": 4312,
+                    },
                 ],
             },
             {
@@ -146,7 +195,12 @@ DEPARTMENTS = [
                 "code": "1-27010120",
                 "groups": "1 гурӯҳ",
                 "forms": [
-                    {"name": "Рӯзона", "free_seats": None, "paid_seats": None, "contract_fee_tjs": None},
+                    {
+                        "name": "Рӯзона",
+                        "free_seats": 6,
+                        "paid_seats": 19,
+                        "contract_fee_tjs": 3500,
+                    },
                 ],
             },
         ],
